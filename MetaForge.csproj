@@ -15,7 +15,7 @@
     <Page Remove="Setup/**/*.xaml" />
     <ApplicationDefinition Remove="Setup/App.xaml" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
-    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.6.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
     <PackageReference Include="itext" Version="8.0.5" />
   </ItemGroup>
 </Project>
