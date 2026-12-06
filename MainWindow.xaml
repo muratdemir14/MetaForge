@@ -1,0 +1,143 @@
+<Window x:Class="MetaForge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MetaForge" Icon="/Assets/MetaForge-Icon.ico" Height="820" Width="1240" MinHeight="680" MinWidth="980"
+        WindowStartupLocation="CenterScreen" Background="#F3F3F3"
+        FontFamily="Segoe UI Variable Text" AllowDrop="True"
+        Drop="Window_Drop" DragOver="Window_DragOver">
+    <Window.Resources>
+        <Style x:Anahtar="NavButton" TargetType="Button">
+            <Setter Property="HorizontalContentAlignment" Değer="Left"/>
+            <Setter Property="Background" Değer="Transparent"/>
+            <Setter Property="Padding" Değer="12,10"/>
+            <Setter Property="Margin" Değer="0,2"/>
+            <Setter Property="FontSize" Değer="14"/>
+            <Setter Property="BorderThickness" Değer="0"/>
+            <Setter Property="Template">
+                <Setter.Değer><ControlTemplate TargetType="Button">
+                    <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Değer="True"><Setter TargetName="B" Property="Background" Değer="#E9E9E9"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Değer>
+            </Setter>
+        </Style>
+        <Style x:Anahtar="Card" TargetType="Border">
+            <Setter Property="Background" Değer="White"/>
+            <Setter Property="CornerRadius" Değer="8"/>
+            <Setter Property="BorderBrush" Değer="#E5E5E5"/>
+            <Setter Property="BorderThickness" Değer="1"/>
+            <Setter Property="Padding" Değer="18"/>
+            <Setter Property="Margin" Değer="0,0,0,14"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Değer="Segoe UI Variable Text"/>
+            <Setter Property="FontSize" Değer="13"/>
+            <Setter Property="Padding" Değer="13,8"/>
+            <Setter Property="BorderThickness" Değer="0"/>
+            <Setter Property="Background" Değer="#E8E8E8"/>
+            <Setter Property="Foreground" Değer="#202020"/>
+            <Setter Property="Cursor" Değer="Hand"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Değer="Segoe UI Variable Text"/>
+            <Setter Property="FontSize" Değer="13"/>
+            <Setter Property="Padding" Değer="9,7"/>
+            <Setter Property="BorderBrush" Değer="#D1D1D1"/>
+            <Setter Property="BorderThickness" Değer="1"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#F7F7F7" BorderBrush="#E5E5E5" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,22">
+                <StackPanel DockPanel.Dock="Top" Margin="10,0,8,26">
+                    <TextBlock Text="MetaForge" FontSize="23" FontWeight="SemiBold" Foreground="#202020"/>
+                    <TextBlock Text="Dosya üstverisi düzenleyicisi" FontSize="12" Foreground="#666" Margin="1,3,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="8,14,8,0">
+                    <Border Height="1" Background="#E2E2E2" Margin="0,0,0,12"/>
+                    <TextBlock Text="MetaForge · Windows" Foreground="#777" FontSize="11"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="ÇALIŞMA ALANI" FontSize="10" FontWeight="SemiBold" Foreground="#777" Margin="12,0,0,7"/>
+                    <Button Style="{StaticResource NavButton}" Background="#E6F2FB" Foreground="#005A9E" Content="▦   Üstveri düzenleyicisi"/>
+                    <Button Style="{StaticResource NavButton}" Content="▤   Toplu özel alanlar" Click="Batch_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="⇩   Raporu dışa aktar" Click="Export_Click"/>
+                    <TextBlock Text="UYGULAMA" FontSize="10" FontWeight="SemiBold" Foreground="#777" Margin="12,24,0,7"/>
+                    <Button Style="{StaticResource NavButton}" Content="◐   Görünüm" Click="Görünüm_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="?   Hakkında" Click="Hakkında_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#F3F3F3" BorderBrush="#E5E5E5" BorderThickness="0,0,0,1">
+                <Grid Margin="30,0">
+                    <TextBlock Text="Home  /  Üstveri düzenleyicisi" VerticalAlignment="Center" Foreground="#666" FontSize="13"/>
+                    <TextBlock x:Name="StatusText" Text="Hazır" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#16834A" FontSize="12"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="32,26,32,30" MaxWidth="1000" HorizontalAlignment="Left">
+                    <TextBlock Text="Üstveri düzenleyicisi" FontSize="29" FontWeight="SemiBold" Foreground="#1A1A1A"/>
+                    <TextBlock Text="Dosya etiketlerini inceleyin, desteklenen standart üstverileri düzenleyin ve kendi alanlarınızı yönetin." FontSize="14" Foreground="#666" Margin="0,6,0,20"/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Dosyalar" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock Text="Bir veya daha fazla dosya seçin ya da dosyaları bu pencereye sürükleyip bırakın." Foreground="#666" Margin="0,5,0,13"/>
+                            <WrapPanel>
+                                <Button Content="Dosya ekle" Background="#0067C0" Foreground="White" Click="Browse_Click" Margin="0,0,8,0"/>
+                                <Button Content="Seçiliyi kaldır" Click="Remove_Click" Margin="0,0,8,0"/>
+                                <Button Content="Listeyi temizle" Click="Clear_Click"/>
+                            </WrapPanel>
+                            <ListBox x:Name="DosyalarList" Height="112" Margin="0,13,0,0" SelectionChanged="DosyalarList_SelectionChanged" DisplayMemberPath="DisplayName"/>
+                            <TextBlock x:Name="FileInfoText" Text="Dosya seçilmedi." Foreground="#777" FontSize="12" Margin="2,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="Standart üstveriler" FontSize="17" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                                <TextBlock x:Name="StandardSupportText" Text="Dosya seçin" Foreground="#777" FontSize="12" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <TextBlock Text="Bu alanlar yalnızca dosya biçimi ve kullanılan üstveri işleyicisi destekliyorsa dosyanın içine yazılır." Foreground="#666" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                            <DataGrid x:Name="StandardGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="190" GridLinesVisibility="Horizontal" IsReadOnly="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Alan" Binding="{Binding Name}" IsReadOnly="True" Width="170"/>
+                                    <DataGridTextColumn Header="Değer" Binding="{Binding Değer, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Button Content="Standart üstverileri kaydet" Background="#0067C0" Foreground="White" HorizontalAlignment="Left" Margin="0,12,0,0" Click="SaveStandard_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Özel üstveriler" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock Text="Özel alanlar, seçili her dosyanın yanında bulunan .metaforge.json uzantılı eşlikçi bir dosyada saklanır. Özgün dosya değiştirilmez." Foreground="#666" TextWrapping="Wrap" Margin="0,5,0,12"/>
+                            <DataGrid x:Name="CustomGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="190" GridLinesVisibility="Horizontal">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Anahtar" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
+                                    <DataGridTextColumn Header="Değer" Binding="{Binding Değer, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button Content="Alan ekle" Click="AddCustom_Click" Margin="0,0,8,0"/>
+                                <Button Content="Alanı sil" Click="DeleteCustom_Click" Margin="0,0,8,0"/>
+                                <Button Content="Özel alanları kaydet" Background="#0067C0" Foreground="White" Click="SaveCustom_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Güvenlik ve uyumluluk" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="MetaForge, desteklenen ses etiketlerini yazmadan önce tarih ve saat içeren bir yedek oluşturur. Özel alanlar ayrı bir JSON dosyasında saklanır. Desteklenmeyen biçimler sessizce veya hatalı biçimde değiştirilmek yerine salt okunur gösterilir." Foreground="#666" TextWrapping="Wrap" Margin="0,7,0,0" LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

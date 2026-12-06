@@ -1,0 +1,65 @@
+name: MetaForge Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Yayın etiketi (ör. v1.0.0)"
+        required: true
+        type: string
+
+concurrency:
+  group: metaforge-release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore application
+        run: dotnet restore MetaForge.csproj
+
+      - name: Build application
+        run: dotnet build MetaForge.csproj --configuration Release --no-restore
+
+      - name: Publish application payload
+        run: dotnet publish MetaForge.csproj --configuration Release --runtime win-x64 --self-contained false --output Setup/payload
+
+      - name: Publish self-contained setup
+        run: dotnet publish Setup/MetaForgeSetup.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output publish-setup
+
+      - name: Package installer
+        shell: pwsh
+        run: |
+          Copy-Item Setup/payload publish-setup/payload -Recurse
+          Compress-Archive -Path publish-setup/* -DestinationPath MetaForge-Setup-win-x64.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          target_commitish: main
+          name: MetaForge ${{ inputs.tag_name || github.ref_name }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: MetaForge-Setup-win-x64.zip
+          fail_on_unmatched_files: true

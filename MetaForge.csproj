@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MetaForge</AssemblyName>
+    <ApplicationIcon>Assets\MetaForge-Icon.ico</ApplicationIcon>
+    <RootNamespace>MetaForge</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\MetaForge-Icon.ico" />
+    <Compile Remove="Setup/**/*.cs" />
+    <Page Remove="Setup/**/*.xaml" />
+    <ApplicationDefinition Remove="Setup/App.xaml" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.6.0" />
+    <PackageReference Include="itext" Version="8.0.5" />
+  </ItemGroup>
+</Project>
