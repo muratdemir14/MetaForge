@@ -107,7 +107,7 @@
                             <DataGrid x:Name="StandardGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="190" GridLinesVisibility="Horizontal" IsReadOnly="False">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Alan" Binding="{Binding Name}" IsReadOnly="True" Width="170"/>
-                                    <DataGridTextColumn Header="Değer" Binding="{Binding Değer, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                    <DataGridTextColumn Header="Değer" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                             <Button Content="Standart üstverileri kaydet" Background="#0067C0" Foreground="White" HorizontalAlignment="Left" Margin="0,12,0,0" Click="SaveStandard_Click"/>
@@ -120,7 +120,7 @@
                             <DataGrid x:Name="CustomGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="190" GridLinesVisibility="Horizontal">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Anahtar" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
-                                    <DataGridTextColumn Header="Değer" Binding="{Binding Değer, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                                    <DataGridTextColumn Header="Değer" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                             <WrapPanel Margin="0,12,0,0">
