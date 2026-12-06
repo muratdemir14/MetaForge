@@ -314,8 +314,8 @@ public partial class MainWindow : Window
 
 public sealed class BatchFieldWindow : Window
 {
-    private readonly TextBox _key = new() { Margin = new Thickness(0, 5, 0, 12) };
-    private readonly TextBox _value = new() { Margin = new Thickness(0, 5, 0, 14) };
+    private readonly System.Windows.Controls.TextBox _key = new() { Margin = new Thickness(0, 5, 0, 12) };
+    private readonly System.Windows.Controls.TextBox _value = new() { Margin = new Thickness(0, 5, 0, 14) };
     public string FieldKey => _key.Text.Trim();
     public string FieldValue => _value.Text;
     public BatchFieldWindow()
