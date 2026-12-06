@@ -6,47 +6,47 @@
         FontFamily="Segoe UI Variable Text" AllowDrop="True"
         Drop="Window_Drop" DragOver="Window_DragOver">
     <Window.Resources>
-        <Style x:Anahtar="NavButton" TargetType="Button">
-            <Setter Property="HorizontalContentAlignment" Değer="Left"/>
-            <Setter Property="Background" Değer="Transparent"/>
-            <Setter Property="Padding" Değer="12,10"/>
-            <Setter Property="Margin" Değer="0,2"/>
-            <Setter Property="FontSize" Değer="14"/>
-            <Setter Property="BorderThickness" Değer="0"/>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
-                <Setter.Değer><ControlTemplate TargetType="Button">
+                <Setter.Value><ControlTemplate TargetType="Button">
                     <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
                         <ContentPresenter VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Değer="True"><Setter TargetName="B" Property="Background" Değer="#E9E9E9"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#E9E9E9"/></Trigger>
                     </ControlTemplate.Triggers>
-                </ControlTemplate></Setter.Değer>
+                </ControlTemplate></Setter.Value>
             </Setter>
         </Style>
-        <Style x:Anahtar="Card" TargetType="Border">
-            <Setter Property="Background" Değer="White"/>
-            <Setter Property="CornerRadius" Değer="8"/>
-            <Setter Property="BorderBrush" Değer="#E5E5E5"/>
-            <Setter Property="BorderThickness" Değer="1"/>
-            <Setter Property="Padding" Değer="18"/>
-            <Setter Property="Margin" Değer="0,0,0,14"/>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="#E5E5E5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
         </Style>
         <Style TargetType="Button">
-            <Setter Property="FontFamily" Değer="Segoe UI Variable Text"/>
-            <Setter Property="FontSize" Değer="13"/>
-            <Setter Property="Padding" Değer="13,8"/>
-            <Setter Property="BorderThickness" Değer="0"/>
-            <Setter Property="Background" Değer="#E8E8E8"/>
-            <Setter Property="Foreground" Değer="#202020"/>
-            <Setter Property="Cursor" Değer="Hand"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="13,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#E8E8E8"/>
+            <Setter Property="Foreground" Value="#202020"/>
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
         <Style TargetType="TextBox">
-            <Setter Property="FontFamily" Değer="Segoe UI Variable Text"/>
-            <Setter Property="FontSize" Değer="13"/>
-            <Setter Property="Padding" Değer="9,7"/>
-            <Setter Property="BorderBrush" Değer="#D1D1D1"/>
-            <Setter Property="BorderThickness" Değer="1"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="9,7"/>
+            <Setter Property="BorderBrush" Value="#D1D1D1"/>
+            <Setter Property="BorderThickness" Value="1"/>
         </Style>
     </Window.Resources>
     <Grid>
@@ -67,8 +67,8 @@
                     <Button Style="{StaticResource NavButton}" Content="▤   Toplu özel alanlar" Click="Batch_Click"/>
                     <Button Style="{StaticResource NavButton}" Content="⇩   Raporu dışa aktar" Click="Export_Click"/>
                     <TextBlock Text="UYGULAMA" FontSize="10" FontWeight="SemiBold" Foreground="#777" Margin="12,24,0,7"/>
-                    <Button Style="{StaticResource NavButton}" Content="◐   Görünüm" Click="Görünüm_Click"/>
-                    <Button Style="{StaticResource NavButton}" Content="?   Hakkında" Click="Hakkında_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="◐   Görünüm" Click="Appearance_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="?   Hakkında" Click="About_Click"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -93,7 +93,7 @@
                                 <Button Content="Seçiliyi kaldır" Click="Remove_Click" Margin="0,0,8,0"/>
                                 <Button Content="Listeyi temizle" Click="Clear_Click"/>
                             </WrapPanel>
-                            <ListBox x:Name="DosyalarList" Height="112" Margin="0,13,0,0" SelectionChanged="DosyalarList_SelectionChanged" DisplayMemberPath="DisplayName"/>
+                            <ListBox x:Name="FilesList" Height="112" Margin="0,13,0,0" SelectionChanged="FilesList_SelectionChanged" DisplayMemberPath="DisplayName"/>
                             <TextBlock x:Name="FileInfoText" Text="Dosya seçilmedi." Foreground="#777" FontSize="12" Margin="2,8,0,0"/>
                         </StackPanel>
                     </Border>
