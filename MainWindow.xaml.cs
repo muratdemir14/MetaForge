@@ -238,7 +238,8 @@ public partial class MainWindow : Window
         {
             var lines = new List<string> { "MetaForge metadata report", $"File: {CurrentFile.Path}", $"Generated: {DateTimeOffset.Now:O}", "", "Standard metadata:" };
             lines.AddRange(_standard.Select(x => $"{x.Name}: {x.Value}"));
-            lines.Add("");\n            lines.Add("Custom metadata:");
+            lines.Add("");
+            lines.Add("Custom metadata:");
             lines.AddRange(_custom.Select(x => $"{x.Name}: {x.Value}"));
             System.IO.File.WriteAllLines(dialog.FileName, lines, new UTF8Encoding(true));
             StatusText.Text = "Report exported";
