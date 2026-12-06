@@ -5,22 +5,22 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
 
-namespace MetaForgeSetup;
+namespace MetaForgeKurulum;
 
 public partial class MainWindow : Window
 {
     private readonly HttpClient _http = new();
     public MainWindow() => InitializeComponent();
 
-    private void Browse_Click(object sender, RoutedEventArgs e)
+    private void Gözat_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFolderDialog { Title = "Choose installation folder" };
-        if (dialog.ShowDialog() == true) InstallPath.Text = dialog.FolderName;
+        if (dialog.ShowDialog() == true) YüklePath.Text = dialog.FolderName;
     }
 
-    private async void Install_Click(object sender, RoutedEventArgs e)
+    private async void Yükle_Click(object sender, RoutedEventArgs e)
     {
-        InstallButton.IsEnabled = false;
+        YükleButton.IsEnabled = false;
         try
         {
             var payload = Path.Combine(AppContext.BaseDirectory, "payload");
@@ -55,7 +55,7 @@ public partial class MainWindow : Window
                 Directory.CreateDirectory(folder);
                 CreateShortcut(Path.Combine(folder, "MetaForge.lnk"), exe);
             }
-            InstallProgress.Value = 100;
+            YükleProgress.Value = 100;
             StatusText.Text = "Installation completed.";
             InstallButton.Content = "Finish";
             InstallButton.IsEnabled = true;
@@ -103,5 +103,5 @@ public partial class MainWindow : Window
         shortcut.Save();
     }
 
-    private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
+    private void İptal_Click(object sender, RoutedEventArgs e) => Close();
 }
