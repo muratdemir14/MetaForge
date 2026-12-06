@@ -42,7 +42,7 @@ public partial class MainWindow : Window
                 if (!HasDesktopRuntime()) throw new InvalidOperationException(".NET 8 Desktop Runtime is still not detected. Restart Windows if the runtime installer requested it, then run Setup again.");
             }
 
-            var destination = InstallPath.Text.Trim();
+            var destination = YüklePath.Text.Trim();
             if (string.IsNullOrWhiteSpace(destination)) throw new InvalidOperationException("Choose an installation folder.");
             StatusText.Text = "Installing MetaForge…";
             Directory.CreateDirectory(destination);
@@ -57,17 +57,17 @@ public partial class MainWindow : Window
             }
             YükleProgress.Value = 100;
             StatusText.Text = "Installation completed.";
-            InstallButton.Content = "Finish";
-            InstallButton.IsEnabled = true;
-            InstallButton.Click -= Install_Click;
-            InstallButton.Click += (_, _) => Close();
+            YükleButton.Content = "Finish";
+            YükleButton.IsEnabled = true;
+            YükleButton.Click -= Yükle_Click;
+            YükleButton.Click += (_, _) => Close();
             MessageBox.Show("MetaForge was installed successfully.", "MetaForge Setup", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             StatusText.Text = "Installation failed.";
             MessageBox.Show(ex.Message, "MetaForge Setup", MessageBoxButton.OK, MessageBoxImage.Error);
-            InstallButton.IsEnabled = true;
+            YükleButton.IsEnabled = true;
         }
     }
 
