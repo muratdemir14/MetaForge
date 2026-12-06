@@ -116,6 +116,21 @@ MetaForge/
 
 iText, AGPLv3 veya ticari lisans kapsamında sunulur. MetaForge'u dağıtmadan önce lisans koşullarını inceleyin. Kapalı kaynaklı veya özel mülk bir dağıtım için ticari lisans gerekebilir; dağıtım modelinizin AGPLv3 koşullarıyla uyumlu olduğundan emin olun.
 
-## Geliştirme durumu
+## Test durumu
 
-MetaForge geliştirme aşamasındadır. Desteklenen biçimlerde standart üstveri düzenleme ve ayrı JSON dosyasında özel alan saklama işlevleri hedeflenmektedir. Her biçimde tüm üstveri alanlarının korunacağı veya düzenlenebileceği garanti edilmez.
+**MetaForge v1.0.0, Windows üzerinde başlatılarak arayüz ve dosya seçimi açısından test edilmiştir.**
+
+Test sırasında uygulamanın Üstveri düzenleyicisi ekranı açılmış ve bir JPG dosyası dosya listesine eklenmiştir. Standart üstveriler tablosunun görüntülendiği de kontrol edilmiştir.
+
+**Test kapsamı ve mevcut durum:**
+
+- [x] Windows uygulamasının başlatılması.
+- [x] Üstveri düzenleyicisi ekranının açılması.
+- [x] JPG dosyasının dosya listesine eklenmesi.
+- [ ] EXIF alanlarına yeni değer yazılması ve dosyaya kaydedilmesi.
+- [ ] XMP verisinin yazılması ve yeniden okunarak doğrulanması.
+- [ ] PDF belge özelliklerinin ve XMP verisinin düzenlenmesi.
+- [ ] Özel alanların JSON dosyasına kaydedilip yeniden yüklenmesi.
+- [ ] Kurulum aracının temiz bir Windows ortamında uçtan uca test edilmesi.
+
+Bu nedenle v1.0.0 için arayüzün açılması ve dosya seçimi test edilmiş olsa da bütün metadata düzenleme özelliklerinin veya kurulum sürecinin başarıyla test edildiği iddia edilmez. Özelliklerin gerçek dosyalarda doğrulanması gerekir. Destek, dosya biçimine ve ilgili metadata standardına bağlıdır.
