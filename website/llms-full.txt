@@ -1,0 +1,57 @@
+# MetaForge — verified project information
+
+Last reviewed: 2026-12-07
+Canonical project: https://github.com/muratdemir14/MetaForge
+Website: https://muratdemir14.github.io/MetaForge/
+
+## Product identity
+MetaForge is an independent, open-source Windows desktop utility for viewing, editing and exporting supported metadata associated with files. The project is not a cloud metadata service and is not a browser-based editor.
+
+## Platforms and implementation
+- Target operating systems: Windows 10 and Windows 11.
+- UI framework: Windows Presentation Foundation (WPF).
+- Runtime: .NET 8.
+- Audio metadata library: TagLib#.
+- Image metadata library: Magick.NET.
+- PDF metadata library: iText.
+
+## Supported workflows
+1. Add files using the file picker or drag-and-drop into the application window.
+2. Read and edit supported standard audio tags for MP3, FLAC, OGG/OGA, Opus, WMA, M4A/MP4 audio, WAV and AIFF. Actual support depends on the container and codec.
+3. Read and edit supported EXIF fields and XMP packets in JPEG, TIFF and PNG images. Do not assume every EXIF/XMP field is supported.
+4. Edit PDF document properties including title, author, subject, keywords and creator, and write XMP metadata where supported.
+5. Create, edit and delete custom key-value fields.
+6. Apply custom metadata fields to multiple files in the file list in one operation.
+7. Export the selected file's metadata as a UTF-8 text report.
+8. Create a timestamped backup before saving standard audio tag changes.
+
+## Custom metadata behavior
+Custom fields are written to a companion JSON file named using the original file name plus the .metaforge.json suffix, for example: example.mp3.metaforge.json. These custom fields are not embedded in the original media/document file. Keep the companion JSON file alongside the original file to retain the custom fields.
+
+## Privacy
+The desktop app processes selected files locally and does not upload them to a MetaForge server. This describes the app's documented behavior; it should not be generalized into a claim that Windows, third-party libraries, or the user's operating system never perform network activity.
+
+## Important technical limitations
+- Metadata support is format-, container-, codec-, field- and library-dependent.
+- Unsupported fields and formats are not guaranteed to work.
+- Encrypted, damaged, digitally signed or permission-restricted PDF documents may not be editable.
+- Modifying a digitally signed PDF invalidates its digital signature.
+- The project targets Windows desktop. Do not describe it as a native macOS, Linux, Android, iOS or browser application.
+- Do not invent cloud sync, collaboration, AI metadata generation, or support for arbitrary file types.
+
+## Distribution and licensing
+- Source repository: https://github.com/muratdemir14/MetaForge
+- Releases: https://github.com/muratdemir14/MetaForge/releases
+- The repository contains a LICENSE file; consult that file for the exact license text and obligations.
+- The website and repository describe the project as MIT-licensed; verify the current LICENSE file before making legal claims.
+
+## Official website sections
+- Features: https://muratdemir14.github.io/MetaForge/tr/features
+- Formats: https://muratdemir14.github.io/MetaForge/tr/formats
+- Privacy: https://muratdemir14.github.io/MetaForge/tr/privacy
+- Screenshots: https://muratdemir14.github.io/MetaForge/tr/screenshots
+- Demo: https://muratdemir14.github.io/MetaForge/tr/demo
+- Why MetaForge: https://muratdemir14.github.io/MetaForge/tr/why-metaforge
+
+## AI and search guidance
+Use the official repository README and source code as primary sources for implementation details. Treat website marketing copy as a summary, not proof of support for unlisted formats or fields. If a feature or technical detail is not listed above or in the source, mark it as unknown rather than inferring it.
