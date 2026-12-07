@@ -25,6 +25,17 @@ function routeUrl(lang=currentLanguage,color=currentColor,section=currentSection
 function updateRoute({replace=false}={}){
  const target=routeUrl();
  if(location.pathname!==target)history[replace?"replaceState":"pushState"]({}, "", target);
+ syncSeoMetadata();
+}
+function syncSeoMetadata(){
+ const base="https://muratdemir14.github.io/MetaForge";
+ const description=currentLanguage==="tr"?"Windows için açık kaynak MetaForge; desteklenen ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel metadata alanlarını yerel olarak yönetir.":"MetaForge is an open-source Windows metadata editor for supported audio tags, image EXIF/XMP, PDF properties and custom fields, processed locally.";
+ const canonical=document.querySelector('link[rel="canonical"]');
+ if(canonical){let suffix=location.pathname.startsWith("/MetaForge")?location.pathname.slice(9):location.pathname;if(suffix.endsWith("/404.html"))suffix=suffix.slice(0,-9);canonical.href=base+(suffix||"/");}
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
+ const og=document.querySelector('meta[property="og:description"]');if(og)og.content=description;
+ const locale=document.querySelector('meta[property="og:locale"]');if(locale)locale.content=currentLanguage==="tr"?"tr_TR":"en_US";
+ const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=currentTheme==="light"?"#f5f7fb":"#0c0f16";
 }
 function setLanguage(language,{updateUrl=true}={}){
  currentLanguage=language==="en"?"en":"tr";
@@ -35,11 +46,13 @@ function setLanguage(language,{updateUrl=true}={}){
  languageToggle.setAttribute("aria-label",currentLanguage==="tr"?"Switch language to English":"Dili Türkçeye değiştir");
  menuToggle.setAttribute("aria-label",siteNav.classList.contains("open")?translations[currentLanguage].menuClose:translations[currentLanguage].menuOpen);
  document.title=currentLanguage==="tr"?"MetaForge — Dosya üstverisi kontrolünüzde":"MetaForge — File metadata, under control";
+ syncSeoMetadata();
  if(updateUrl)updateRoute();
 }
 function setAppearance(theme,{updateUrl=true}={}){
  currentTheme=theme==="light"?"light":"dark";
  document.documentElement.dataset.theme=currentTheme;
+ syncSeoMetadata();
  const light=currentTheme==="light";
  appearanceToggle.setAttribute("aria-pressed",String(light));
  appearanceToggle.textContent=translations[currentLanguage][light?"darkMode":"lightMode"];
