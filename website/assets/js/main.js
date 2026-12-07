@@ -27,6 +27,7 @@ function updateRoute({replace=false}={}){
 function setLanguage(language,{updateUrl=true}={}){
  currentLanguage=language==="en"?"en":"tr";
  document.documentElement.lang=currentLanguage;
+ updateDemoVideoLanguage(currentLanguage);
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=translations[currentLanguage][el.dataset.i18n];if(v)el.innerHTML=v;});
  languageToggle.textContent=currentLanguage==="tr"?"EN":"TR";
  languageToggle.setAttribute("aria-label",currentLanguage==="tr"?"Switch language to English":"Dili Türkçeye değiştir");
@@ -82,5 +83,17 @@ function loadPath({scroll=true}={}){
 window.addEventListener("popstate",()=>loadPath());
 loadPath();
 document.getElementById("year").textContent=new Date().getFullYear();
+function updateDemoVideoLanguage(language){
+ const video=document.getElementById("appDemoVideo");
+ if(!video)return;
+ const nextSource=language==="en"?video.dataset.videoEn:video.dataset.videoTr;
+ if(!nextSource||video.dataset.activeLanguage===language)return;
+ const wasPlaying=!video.paused;
+ video.pause();
+ video.src=nextSource;
+ video.dataset.activeLanguage=language;
+ video.load();
+ if(wasPlaying){video.play().catch(()=>{});}
+}
 const demoVideo=document.getElementById("appDemoVideo");
-if(demoVideo){demoVideo.addEventListener("error",()=>{const frame=demoVideo.closest(".video-frame");if(frame)frame.classList.add("video-unavailable");});}
+if(demoVideo){demoVideo.dataset.activeLanguage=document.documentElement.lang==="en"?"en":"tr";demoVideo.addEventListener("error",()=>{const frame=demoVideo.closest(".video-frame");if(frame)frame.classList.add("video-unavailable");});}
