@@ -70,12 +70,13 @@ document.getElementById("resetColor").addEventListener("click",()=>{setColor(DEF
 document.addEventListener("click",e=>{if(!e.target.closest(".theme-control")){themePanel.hidden=true;themeToggle.setAttribute("aria-expanded","false");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){siteNav.classList.remove("open");themePanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");themeToggle.setAttribute("aria-expanded","false");}});
 function loadPath({scroll=true}={}){
+ const isDirect404=location.pathname.replace(/\\/+$/,"").endsWith("/404.html");
  const route=parseRoute();
  const inferred=(navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en";
  currentSection=route.section||"";
  setLanguage(route.lang||inferred,{updateUrl:false});
  setColor(route.color||DEFAULT_COLOR,{updateUrl:false});
- if(!route.lang)updateRoute({replace:true});
+ if(!route.lang&&!isDirect404)updateRoute({replace:true});
  if(scroll&&currentSection){requestAnimationFrame(()=>document.getElementById(currentSection)?.scrollIntoView({behavior:"instant",block:"start"}));}
 }
 window.addEventListener("popstate",()=>loadPath());
