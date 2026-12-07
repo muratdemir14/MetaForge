@@ -36,7 +36,11 @@ function syncSeoMetadata(){
  const pageTitle=isTurkish?"MetaForge — Dosya üstverisi kontrolünüzde":"MetaForge — File metadata, under control";
  const canonicalUrl=base+(isTurkish?"/":"/en/");
  const setMeta=(selector,value,attribute="content")=>{
-  const element=document.querySelector(selector);
+  let element=document.querySelector(selector);
+  if(!element){
+   const match=selector.match(/^meta\\[(name|property)="([^"]+)"\\]$/);
+   if(match){element=document.createElement("meta");element.setAttribute(match[1],match[2]);document.head.appendChild(element);}
+  }
   if(element)element.setAttribute(attribute,value);
  };
  setMeta('link[rel="canonical"]',canonicalUrl,"href");
