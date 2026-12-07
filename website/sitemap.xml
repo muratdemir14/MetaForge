@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://muratdemir14.github.io/MetaForge/tr</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://muratdemir14.github.io/MetaForge/tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://muratdemir14.github.io/MetaForge/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://muratdemir14.github.io/MetaForge/"/>
-    <changefreq>monthly</changefreq><priority>1.0</priority>
-  </url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr</loc><xhtml:link rel="alternate" hreflang="tr" href="https://muratdemir14.github.io/MetaForge/tr"/><xhtml:link rel="alternate" hreflang="en" href="https://muratdemir14.github.io/MetaForge/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://muratdemir14.github.io/MetaForge/"/><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://muratdemir14.github.io/MetaForge/en</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/features</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/features</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/formats</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/formats</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/privacy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/privacy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/screenshots</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/screenshots</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/demo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/demo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/tr/why-metaforge</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://muratdemir14.github.io/MetaForge/en/why-metaforge</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
