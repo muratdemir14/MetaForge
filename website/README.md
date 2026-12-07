@@ -1,37 +1,20 @@
 # MetaForge Website
 
-MetaForge için Türkçe ve İngilizce destekli, statik ve duyarlı tanıtım/indirme sitesi.
+Statik, duyarlı, Türkçe/İngilizce MetaForge tanıtım sitesi. GitHub Pages üzerinden yayınlanır.
 
-## Dosya yapısı
+## URL ile dil ve renk
 
-- `index.html` — ana sayfa, SEO ve sosyal paylaşım meta etiketleri
-- `assets/MetaForge-Icon.ico` — ana depodaki `Assets/MetaForge-Icon.ico` dosyasının kopyası; kaynak dosya yerinde bırakılmıştır
-- `assets/css/style.css` — masaüstü, tablet ve telefon ekranlarına uyumlu tasarım
-- `assets/js/main.js` — Türkçe/İngilizce dil seçimi ve mobil gezinme menüsü
-- `robots.txt` ve `sitemap.xml` — arama motoru tarama/yol haritası dosyaları
+Site ayarları URL yolunda taşınır:
+- `/MetaForge/tr` — Türkçe
+- `/MetaForge/en` — English
+- `/MetaForge/tr/A78BFA` — Türkçe ve özel HEX vurgu rengi
+- `/MetaForge/en/1A73E8` — English ve özel HEX vurgu rengi
+- `/MetaForge/1A73E8` — yalnızca renk; dil tarayıcı diline göre seçilir
 
-## İndirme
-
-Ana sayfadaki indirme düğmeleri doğrudan GitHub Releases içindeki MetaForge v1.0.0 kurulum ZIP paketine gider:
-
-https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip
-
-ZIP dosyasını çıkardıktan sonra `MetaForgeSetup.exe` dosyasını `payload/` klasörüyle aynı dizinde tutun.
-
-## Yerel önizleme
-
-`index.html` dosyasını modern bir tarayıcıda açın. Derleme veya paket yükleme adımı gerekmez.
+Renk kodu `#` olmadan altı haneli HEX biçiminde yazılır. Üst menüdeki Renk/Color panelinden renk seçici veya HEX alanı kullanılabilir. Dil ve renk değişiklikleri URL'ye yansıtılır; bağlantı paylaşılınca aynı görünüm açılır.
 
 ## GitHub Pages
 
-Repository Settings → Pages bölümünde:
-
-- Source: Deploy from a branch
-- Branch: `main`
-- Folder: `/website`
+`.github/workflows/deploy-pages.yml` workflow'u `website/` klasörünü yayınlar. GitHub Pages kaynağı GitHub Actions olarak seçilmelidir.
 
 Yayın adresi: https://muratdemir14.github.io/MetaForge/
-
-## Uyumluluk
-
-Duyarlı yerleşim telefon, tablet, dizüstü ve masaüstü ekranları için hazırlanmıştır. Site statik HTML, CSS ve JavaScript kullanır.
