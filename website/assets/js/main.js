@@ -31,7 +31,9 @@ function syncSeoMetadata(){
  const base="https://muratdemir14.github.io/MetaForge";
  const description=currentLanguage==="tr"?"Windows için açık kaynak MetaForge; desteklenen ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel metadata alanlarını yerel olarak yönetir.":"MetaForge is an open-source Windows metadata editor for supported audio tags, image EXIF/XMP, PDF properties and custom fields, processed locally.";
  const canonical=document.querySelector('link[rel="canonical"]');
- if(canonical){let suffix=location.pathname.startsWith("/MetaForge")?location.pathname.slice("/MetaForge".length):location.pathname;if(suffix.endsWith("/404.html"))suffix=suffix.slice(0,-9);canonical.href=base+(suffix||"/");}
+ const canonicalUrl=base+(currentLanguage==="en"?"/en/":"/");
+ if(canonical)canonical.href=canonicalUrl;
+ const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content=canonicalUrl;
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
  const og=document.querySelector('meta[property="og:description"]');if(og)og.content=description;
  const locale=document.querySelector('meta[property="og:locale"]');if(locale)locale.content=currentLanguage==="tr"?"tr_TR":"en_US";
