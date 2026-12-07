@@ -4,7 +4,7 @@ try{const saved=sessionStorage.getItem("metaforge-route");if(saved){sessionStora
 const languageToggle=document.getElementById("languageToggle"),menuToggle=document.getElementById("menuToggle"),siteNav=document.getElementById("siteNav");
 const themeToggle=document.getElementById("themeToggle"),themePanel=document.getElementById("themePanel"),colorPicker=document.getElementById("colorPicker"),colorHex=document.getElementById("colorHex"),themeSwatch=document.getElementById("themeSwatch");
 let currentLanguage="tr",currentColor=DEFAULT_COLOR,currentSection="";
-const knownSections=["features","formats","privacy"];
+const knownSections=["features","formats","privacy","screenshots","demo","why-metaforge"];
 function parseRoute(){
  let parts=location.pathname.split("/").filter(Boolean);
  if(parts[0]==="MetaForge")parts.shift();
