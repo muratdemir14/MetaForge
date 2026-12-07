@@ -5,15 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0f16">
   <meta name="description" content="MetaForge is an open-source Windows metadata editor for audio tags, image EXIF editor workflows, and PDF metadata editing. Local file processing, batch custom fields, and multi-format support.">
-  <meta name="keywords" content="metadata editor, EXIF editor, PDF metadata editor, audio tag editor, image metadata, Windows metadata tool, open source">
+  <meta name="keywords" content="MetaForge, metadata editor, file metadata editor, Windows metadata editor, EXIF editor, XMP editor, PDF metadata editor, audio tag editor, ID3 tags, FLAC tags, image metadata, batch metadata editing, local file processing, open source metadata tool">
+  <meta name="author" content="MetaForge Project">
+  <meta name="application-name" content="MetaForge">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="tr" href="https://muratdemir14.github.io/MetaForge/tr">
+  <link rel="alternate" hreflang="en" href="https://muratdemir14.github.io/MetaForge/en">
+  <link rel="alternate" hreflang="x-default" href="https://muratdemir14.github.io/MetaForge/">
   <link rel="canonical" href="https://muratdemir14.github.io/MetaForge/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MetaForge">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="MetaForge — Dosya üstverisi kontrolünüzde">
   <meta property="og:description" content="An open-source Windows metadata editor for audio, images and PDF files. Local processing and batch custom fields.">
-  <meta property="og:image" content="assets/MetaForge-Icon.ico">
+  <meta property="og:image" content="https://muratdemir14.github.io/MetaForge/assets/MetaForge-Icon.ico">
+  <meta property="og:image:alt" content="MetaForge application icon">
   <link rel="icon" href="assets/MetaForge-Icon.ico">
   <link rel="stylesheet" href="/MetaForge/assets/css/style.css">
   <title>MetaForge — Dosya üstverisi kontrolünüzde</title>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"MetaForge",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Windows 10, Windows 11",
+    "softwareVersion":"1.0.0",
+    "description":"An open-source Windows desktop application for managing supported audio tags, image EXIF/XMP metadata, PDF document properties, custom metadata fields and UTF-8 metadata reports. Files are processed locally.",
+    "url":"https://muratdemir14.github.io/MetaForge/",
+    "downloadUrl":"https://github.com/muratdemir14/MetaForge/releases",
+    "codeRepository":"https://github.com/muratdemir14/MetaForge",
+    "license":"https://github.com/muratdemir14/MetaForge/blob/main/LICENSE",
+    "isAccessibleForFree":true,
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "inLanguage":["tr","en"],
+    "author":{"@type":"Organization","name":"MetaForge Project"}
+  }
+  </script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
@@ -25,12 +56,14 @@
       <a href="#features" data-i18n="navFeatures">Özellikler</a>
       <a href="#formats" data-i18n="navFormats">Biçimler</a>
       <a href="#privacy" data-i18n="navPrivacy">Gizlilik</a>
+      <a href="#why-metaforge" data-i18n="navWhy">Neden MetaForge?</a>
       <a href="#screenshots" data-i18n="navScreenshots">Screenshots</a>
       <a href="#demo" data-i18n="navDemo">Demo</a>
       <a class="mobile-download" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip" data-i18n="download">İndir</a>
     </nav>
     <div class="header-actions">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Dili İngilizceye değiştir">EN</button>
+      <button class="appearance-toggle" id="appearanceToggle" type="button" aria-pressed="false" data-i18n="lightMode">Aydınlık</button>
       <div class="theme-control">
         <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Tema rengini değiştir"><span class="theme-swatch" id="themeSwatch"></span><span data-i18n="colorButton">Renk</span></button>
         <div class="theme-panel" id="themePanel" hidden>
@@ -132,7 +165,7 @@
   </main>
 
   <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><img class="brand-image" src="/MetaForge/assets/MetaForge-Icon.ico" alt="" width="32" height="32"><span>MetaForge</span></a><p data-i18n="footerText">Dosya üstverisi yönetimi için Windows masaüstü aracı.</p><div class="footer-bottom"><span>© <span id="year"></span> MetaForge</span><span data-i18n="footerMade">Bağımsız bir yazılım projesi</span><a href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/muratdemir14/MetaForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="licenseLink">MIT Lisansı</a></div></footer>
-  <script src="/MetaForge/assets/js/main.js"></script>
+  <script src="/MetaForge/assets/js/main.js" defer></script>
   <script>/* GitHub Pages nested-path fallback uses the same root asset URLs. */</script>
 </body>
 </html>
