@@ -29,15 +29,42 @@ function updateRoute({replace=false}={}){
 }
 function syncSeoMetadata(){
  const base="https://muratdemir14.github.io/MetaForge";
- const description=currentLanguage==="tr"?"Windows için açık kaynak MetaForge; desteklenen ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel metadata alanlarını yerel olarak yönetir.":"MetaForge is an open-source Windows metadata editor for supported audio tags, image EXIF/XMP, PDF properties and custom fields, processed locally.";
- const canonical=document.querySelector('link[rel="canonical"]');
- const canonicalUrl=base+(currentLanguage==="en"?"/en/":"/");
- if(canonical)canonical.href=canonicalUrl;
- const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.content=canonicalUrl;
- const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;
- const og=document.querySelector('meta[property="og:description"]');if(og)og.content=description;
- const locale=document.querySelector('meta[property="og:locale"]');if(locale)locale.content=currentLanguage==="tr"?"tr_TR":"en_US";
- const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=currentTheme==="light"?"#f5f7fb":"#0c0f16";
+ const isTurkish=currentLanguage==="tr";
+ const description=isTurkish
+  ?"MetaForge; Windows için açık kaynak dosya üstverisi düzenleyicisidir. Ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel alanları yerel olarak yönetin."
+  :"MetaForge is an open-source Windows metadata editor for supported audio tags, image EXIF/XMP, PDF properties and custom fields, processed locally.";
+ const pageTitle=isTurkish?"MetaForge — Dosya üstverisi kontrolünüzde":"MetaForge — File metadata, under control";
+ const canonicalUrl=base+(isTurkish?"/":"/en/");
+ const setMeta=(selector,value,attribute="content")=>{
+  const element=document.querySelector(selector);
+  if(element)element.setAttribute(attribute,value);
+ };
+ setMeta('link[rel="canonical"]',canonicalUrl,"href");
+ setMeta('meta[property="og:url"]',canonicalUrl);
+ setMeta('meta[name="description"]',description);
+ setMeta('meta[property="og:description"]',description);
+ setMeta('meta[property="og:title"]',pageTitle);
+ setMeta('meta[name="twitter:title"]',pageTitle);
+ setMeta('meta[name="twitter:description"]',description);
+ setMeta('meta[property="og:locale"]',isTurkish?"tr_TR":"en_US");
+ setMeta('meta[property="og:locale:alternate"]',isTurkish?"en_US":"tr_TR");
+ document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link=>{
+  const language=link.getAttribute("hreflang");
+  if(language==="tr"||language==="x-default")link.href=base+"/";
+  if(language==="en")link.href=base+"/en/";
+ });
+ const schema=document.querySelector('script[type="application/ld+json"]');
+ if(schema){
+  try{
+   const data=JSON.parse(schema.textContent);
+   data.url=canonicalUrl;
+   data.description=description;
+   data.inLanguage=currentLanguage;
+   schema.textContent=JSON.stringify(data);
+  }catch(error){console.warn("MetaForge structured data could not be synchronized.",error);}
+ }
+ const theme=document.querySelector('meta[name="theme-color"]');
+ if(theme)theme.content=currentTheme==="light"?"#f5f7fb":"#0c0f16";
 }
 function setLanguage(language,{updateUrl=true}={}){
  currentLanguage=language==="en"?"en":"tr";
