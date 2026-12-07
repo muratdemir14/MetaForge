@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0f16">
+  <meta name="description" content="MetaForge; Windows için açık kaynak dosya üstverisi düzenleyicisidir. Ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel alanları yerel olarak yönetin.">
+  <meta name="keywords" content="MetaForge, metadata editor, file metadata editor, Windows metadata editor, EXIF editor, XMP editor, PDF metadata editor, audio tag editor, ID3 tags, FLAC tags, image metadata, batch metadata editing, local file processing, open source metadata tool">
+  <meta name="author" content="MetaForge Project">
+  <meta name="application-name" content="MetaForge">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="tr" href="https://muratdemir14.github.io/MetaForge/tr/">
+  <link rel="alternate" hreflang="en" href="https://muratdemir14.github.io/MetaForge/en/">
+  <link rel="alternate" hreflang="x-default" href="https://muratdemir14.github.io/MetaForge/">
+  <link rel="canonical" href="https://muratdemir14.github.io/MetaForge/">
+  <meta property="og:url" content="https://muratdemir14.github.io/MetaForge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MetaForge">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="MetaForge — Dosya üstverisi kontrolünüzde">
+  <meta property="og:description" content="Windows için açık kaynak dosya üstverisi düzenleyicisi. Ses etiketleri, görsel EXIF/XMP bilgileri, PDF özellikleri ve yerel dosya işleme.">
+  <meta property="og:image" content="https://muratdemir14.github.io/MetaForge/assets/MetaForge-Icon.ico">
+  <meta property="og:image:alt" content="MetaForge application icon">
+  <link rel="icon" href="assets/MetaForge-Icon.ico">
+  <link rel="stylesheet" href="/MetaForge/assets/css/style.css">
+  <title>MetaForge — Dosya üstverisi kontrolünüzde</title>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"MetaForge",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Windows 10, Windows 11",
+    "softwareVersion":"1.0.0",
+    "description":"An open-source Windows desktop application for managing supported audio tags, image EXIF/XMP metadata, PDF document properties, custom metadata fields and UTF-8 metadata reports. Files are processed locally.",
+    "url":"https://muratdemir14.github.io/MetaForge/",
+    "downloadUrl":"https://github.com/muratdemir14/MetaForge/releases",
+    "codeRepository":"https://github.com/muratdemir14/MetaForge",
+    "license":"https://github.com/muratdemir14/MetaForge/blob/main/LICENSE",
+    "isAccessibleForFree":true,
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "inLanguage":["tr","en"],
+    "author":{"@type":"Organization","name":"MetaForge Project"}
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="MetaForge ana sayfa">
+      <img class="brand-image" src="/MetaForge/assets/MetaForge-Icon.ico" alt="" width="38" height="38"><span>MetaForge</span>
+    </a>
+    <nav class="desktop-nav" id="siteNav" aria-label="Ana gezinme">
+      <a href="#features" data-i18n="navFeatures">Özellikler</a>
+      <a href="#formats" data-i18n="navFormats">Biçimler</a>
+      <a href="#privacy" data-i18n="navPrivacy">Gizlilik</a>
+      <a href="#why-metaforge" data-i18n="navWhy">Neden MetaForge?</a>
+      <a href="#screenshots" data-i18n="navScreenshots">Screenshots</a>
+      <a href="#demo" data-i18n="navDemo">Demo</a>
+      <a class="mobile-download" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip" data-i18n="download">İndir</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Dili İngilizceye değiştir">EN</button>
+      <button class="appearance-toggle" id="appearanceToggle" type="button" aria-pressed="false" data-i18n="lightMode">Aydınlık</button>
+      <div class="theme-control">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Tema rengini değiştir"><span class="theme-swatch" id="themeSwatch"></span><span data-i18n="colorButton">Renk</span></button>
+        <div class="theme-panel" id="themePanel" hidden>
+          <label for="colorPicker" data-i18n="colorLabel">Vurgu rengini seç</label>
+          <div class="color-picker-row"><input id="colorPicker" type="color" value="#9b8cff" aria-label="Renk seçici"><input id="colorHex" type="text" value="9B8CFF" maxlength="6" spellcheck="false" aria-label="HEX renk kodu" inputmode="text"></div>
+          <button class="color-apply" id="applyColor" type="button" data-i18n="applyColor">Rengi uygula</button>
+          <button class="color-reset" id="resetColor" type="button" data-i18n="resetColor">Varsayılan renge dön</button>
+        </div>
+      </div>
+      <a class="button button-small button-outline header-download" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip" data-i18n="downloadShort">İndir</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="eyebrow">WINDOWS İÇİN MASAÜSTÜ ARACI</span></div>
+        <h1 data-i18n="heroTitle">Dosyalarınızın <span>metadata</span> bilgileri, kontrolünüzde.</h1>
+        <p class="hero-description" data-i18n="heroDescription">MetaForge; ses dosyalarının etiketlerini, görsellerin EXIF/XMP bilgilerini ve PDF belge özelliklerini tek bir masaüstü uygulamasından yönetmenizi sağlar.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip"><span data-i18n="download">v1.0.0 ZIP paketini indir</span><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15 M6 13l6 6 6-6"/></svg></span></a>
+          <a class="button button-quiet" href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer"><span data-i18n="viewSource">Kaynak kodu</span><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></span></a>
+        </div>
+        <div class="hero-meta"><span>Windows 10 / 11</span><span class="meta-separator"></span><span>.NET 8</span><span class="meta-separator"></span><span>v1.0.0</span><span class="meta-separator"></span><span data-i18n="freeLabel">Ücretsiz · MIT lisansı</span></div>
+      </div>
+      <div class="hero-visual" aria-label="MetaForge application preview">
+        <div class="window-frame">
+          <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>MetaForge</span><span class="window-version">v1.0.0</span></div>
+          <div class="app-preview">
+            <aside class="preview-sidebar"><img class="preview-logo" src="/MetaForge/assets/MetaForge-Icon.ico" alt="MetaForge"><div class="side-line active"></div><div class="side-line"></div><div class="side-line"></div><div class="side-spacer"></div><div class="side-avatar">MF</div></aside>
+            <div class="preview-main">
+              <div class="preview-heading"><div><small data-i18n="previewWorkspace">ÇALIŞMA ALANI</small><h3 data-i18n="previewTitle">Dosya özellikleri</h3></div><span class="preview-add">+</span></div>
+              <div class="file-card"><div class="file-icon audio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13 M9 9l12-2 M5.5 21a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5ZM17.5 19a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Z"/></svg></div><div class="file-info"><strong>audio-track.mp3</strong><small>MP3 · 8.4 MB</small></div><span class="file-tag">AUDIO</span></div>
+              <div class="property-panel"><div class="property-title" data-i18n="previewStandard">Standart etiketler</div><div class="property-row"><span data-i18n="previewTitleField">Başlık</span><b>Midnight Drive</b></div><div class="property-row"><span data-i18n="previewArtist">Sanatçı</span><b>Example Artist</b></div><div class="property-row"><span data-i18n="previewAlbum">Albüm</span><b>Night Collection</b></div></div>
+              <div class="preview-footer"><span class="save-dot"></span><span data-i18n="previewReady">Değişiklikler yerel olarak hazırlanır</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-chip chip-top"><span>EXIF</span><span>XMP</span><span>PDF</span></div>
+        <div class="floating-chip chip-bottom"><span class="chip-check">✓</span><span data-i18n="localProcessing">Yerel dosya işleme</span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-shell" aria-label="Öne çıkan özellikler">
+      <div><strong>01</strong><span data-i18n="trustAudio">Ses etiketleri</span></div>
+      <div><strong>02</strong><span data-i18n="trustImages">Görsel EXIF / XMP</span></div>
+      <div><strong>03</strong><span data-i18n="trustPdf">PDF özellikleri</span></div>
+      <div><strong>04</strong><span data-i18n="trustCustom">Özel alanlar</span></div>
+    </section>
+
+    <section class="content-section section-shell" id="features">
+      <div class="section-heading"><div class="eyebrow" data-i18n="featuresEyebrow">DAHA DÜZENLİ DOSYALAR</div><h2 data-i18n="featuresTitle">İhtiyacınız olan araçlar,<br><span>tek bir yerde.</span></h2><p data-i18n="featuresIntro">Farklı dosya türlerinin desteklenen üstverilerini görüntüleyin, düzenleyin ve dışa aktarın.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13 M9 9l12-2 M5.5 21a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5ZM17.5 19a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Z"/></svg></div><h3 data-i18n="audioTitle">Ses etiketleri</h3><p data-i18n="audioText">MP3, FLAC, OGG, Opus, WMA, M4A, WAV ve AIFF gibi desteklenen ses biçimlerinin standart etiketlerini yönetin.</p><span class="feature-number">01 / AUDIO</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z M8 15l3-3 2 2 3-4 4 5 M8 8h.01"/></svg></div><h3 data-i18n="imageTitle">Görsel üstverileri</h3><p data-i18n="imageText">JPEG, TIFF ve PNG dosyalarındaki desteklenen EXIF alanlarını ve XMP paketlerini düzenleyin.</p><span class="feature-number">02 / IMAGE</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7"/></svg></div><h3 data-i18n="pdfTitle">PDF özellikleri</h3><p data-i18n="pdfText">Başlık, yazar, konu, anahtar kelimeler ve oluşturan gibi PDF belge özelliklerini güncelleyin.</p><span class="feature-number">03 / DOCUMENT</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8V5a2 2 0 1 0-2 2h12a2 2 0 1 0-2-2v14a2 2 0 1 0 2-2H6a2 2 0 1 0 2 2V8Z"/></svg></div><h3 data-i18n="customTitle">Özel alanlar</h3><p data-i18n="customText">Kendi anahtar-değer alanlarınızı oluşturun, düzenleyin, silin ve birden fazla dosyaya topluca uygulayın.</p><span class="feature-number">04 / CUSTOM</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12 M7 10l5 5 5-5 M4 20h16"/></svg></div><h3 data-i18n="reportTitle">Metin raporu</h3><p data-i18n="reportText">Seçili dosyanın üstverilerini UTF-8 metin raporu olarak dışa aktarın.</p><span class="feature-number">05 / EXPORT</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v4l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><h3 data-i18n="backupTitle">Ses etiketi yedeği</h3><p data-i18n="backupText">Standart ses etiketlerini kaydetmeden önce zaman damgalı yedek oluşturun.</p><span class="feature-number">06 / BACKUP</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3 M20 16H5l3 3"/></svg></div><h3 data-i18n="batchTitle">Toplu düzenleme</h3><p data-i18n="batchText">Özel metadata alanlarını dosya listesindeki birden fazla dosyaya tek işlemle uygulayın.</p><span class="feature-number">07 / BATCH</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12c3-8 6 8 9 0s6 8 9 0"/></svg></div><h3 data-i18n="dragTitle">Kolay dosya ekleme</h3><p data-i18n="dragText">Dosyaları seçici üzerinden ekleyin veya uygulama penceresine sürükleyip bırakın.</p><span class="feature-number">08 / WORKFLOW</span></article>
+        <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z M9 12l2 2 4-4"/></svg></div><h3 data-i18n="localTitle">Yerel çalışma</h3><p data-i18n="localText">Seçtiğiniz dosyalar MetaForge tarafından herhangi bir sunucuya yüklenmez.</p><span class="feature-number">09 / LOCAL</span></article>
+      </div>
+    </section>
+
+    <section class="formats-section" id="formats"><div class="section-shell formats-layout">
+      <div><div class="eyebrow" data-i18n="formatsEyebrow">BİÇİM DESTEĞİ</div><h2 data-i18n="formatsTitle">Dosyanı tanı.<br><span>Sınırlarını bil.</span></h2><p data-i18n="formatsText">Üstveri desteği dosya biçimine ve kullanılan teknolojiye bağlıdır. MetaForge desteklemediği alanlar için garanti vermez.</p></div>
+      <div class="format-list"><div><span class="format-label">AUDIO</span><p>MP3 · FLAC · OGG/OGA · Opus · WMA · M4A/MP4 · WAV · AIFF</p></div><div><span class="format-label">IMAGE</span><p>JPEG · TIFF · PNG</p></div><div><span class="format-label">DOCUMENT</span><p>PDF</p></div><div><span class="format-label">CUSTOM</span><p data-i18n="formatCustom">Dosyanın yanında JSON eşlikçi dosyası</p></div></div>
+    </div></section>
+
+    <section class="privacy-section section-shell" id="privacy">
+      <div class="privacy-card"><div class="privacy-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z M9 12l2 2 4-4"/></svg></div><div><div class="eyebrow" data-i18n="privacyEyebrow">GİZLİLİK ÖNCELİKLİ</div><h2 data-i18n="privacyTitle">Dosyalarınız <span>bilgisayarınızda</span> kalır.</h2><p data-i18n="privacyText">MetaForge, seçtiğiniz dosyaları bir sunucuya yüklemez. Özel üstveri alanları, ilgili dosyanın yanında ayrı bir JSON dosyasında saklanır.</p><a class="text-link" href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer"><span data-i18n="inspectSource">Kaynak kodunu inceleyin</span> ↗</a></div></div>
+    </section>
+
+
+    <section class="media-section section-shell" id="screenshots">
+      <div class="section-heading"><div class="eyebrow" data-i18n="screenshotsEyebrow">GERÇEK UYGULAMA GÖRÜNTÜLERİ</div><h2 data-i18n="screenshotsTitle">MetaForge’u <span>yakından görün.</span></h2><p data-i18n="screenshotsIntro">Gerçek masaüstü uygulamasından ekran görüntüleri.</p></div>
+      <div class="screenshot-gallery">
+        <figure class="screenshot-card"><a href="/MetaForge/screenshots/screenshot-1.png" target="_blank" rel="noopener"><img src="/MetaForge/screenshots/screenshot-1.png" alt="MetaForge uygulaması ekran görüntüsü 1" loading="lazy"></a><figcaption>01</figcaption></figure>
+        <figure class="screenshot-card"><a href="/MetaForge/screenshots/screenshot-2.png" target="_blank" rel="noopener"><img src="/MetaForge/screenshots/screenshot-2.png" alt="MetaForge uygulaması ekran görüntüsü 2" loading="lazy"></a><figcaption>02</figcaption></figure>
+        <figure class="screenshot-card"><a href="/MetaForge/screenshots/screenshot-3.png" target="_blank" rel="noopener"><img src="/MetaForge/screenshots/screenshot-3.png" alt="MetaForge uygulaması ekran görüntüsü 3" loading="lazy"></a><figcaption>03</figcaption></figure>
+      </div>
+    </section>
+    <section class="media-section section-shell" id="demo">
+      <div class="section-heading"><div class="eyebrow" data-i18n="demoEyebrow">ÜRÜN TANITIMI</div><h2 data-i18n="demoTitle">İş akışına <span>yakından bakın.</span></h2><p data-i18n="demoIntro">MetaForge'un kısa tanıtım videosunu izleyin.</p></div>
+      <div class="video-frame"><video id="appDemoVideo" controls preload="metadata" playsinline poster="/MetaForge/screenshots/screenshot-1.png" data-video-tr="/MetaForge/video/MetaForge-Demo-tr.mp4" data-video-en="/MetaForge/video/MetaForge-Demo-en.mp4" src="/MetaForge/video/MetaForge-Demo-tr.mp4"><p>Tarayıcınız HTML5 video oynatmayı desteklemiyor.</p></video></div>
+    </section>
+    <section class="why-section section-shell" id="why-metaforge">
+      <div class="section-heading"><div class="eyebrow" data-i18n="whyEyebrow">NEDEN METAFORGE?</div><h2 data-i18n="whyTitle">Ekstra adımlar olmadan <span>metadata yönetimi.</span></h2><p data-i18n="whyIntro">Pratik dosya yönetimi için tasarlanmış odaklı bir masaüstü iş akışı.</p></div>
+      <div class="why-grid"><article><b>01</b><h3 data-i18n="whyOpenTitle">Açık kaynak</h3><p data-i18n="whyOpenText">MIT lisanslı kaynak kodu GitHub üzerinde erişilebilir.</p></article><article><b>02</b><h3 data-i18n="whyLocalTitle">Yerel işleme</h3><p data-i18n="whyLocalText">Seçtiğiniz dosyalar bilgisayarınızda kalır, sunucuya yüklenmez.</p></article><article><b>03</b><h3 data-i18n="whyBatchTitle">Toplu düzenleme</h3><p data-i18n="whyBatchText">Özel metadata alanlarını birden fazla dosyaya tek işlemde uygulayın.</p></article><article><b>04</b><h3 data-i18n="whyFormatsTitle">Çoklu biçim desteği</h3><p data-i18n="whyFormatsText">Desteklenen ses, görsel ve PDF metadata bilgilerini tek uygulamada yönetin.</p></article></div>
+    </section>
+    <section class="stats-strip section-shell" aria-label="GitHub project statistics">
+      <a href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/muratdemir14/MetaForge?style=flat&label=GitHub%20stars" alt="GitHub stars"></a>
+      <a href="https://github.com/muratdemir14/MetaForge/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/v/release/muratdemir14/MetaForge?display_name=tag&label=Latest%20release" alt="Latest GitHub release"></a>
+      <a href="https://github.com/muratdemir14/MetaForge/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/downloads/muratdemir14/MetaForge/total?label=Release%20downloads" alt="GitHub release downloads"></a>
+    </section>
+\n    <section class="cta-section section-shell"><div class="cta-inner"><div class="eyebrow" data-i18n="ctaEyebrow">METAFORGE v1.0.0</div><h2 data-i18n="ctaTitle">Dosyalarınızı daha yakından tanıyın.</h2><p data-i18n="ctaText">MetaForge'u Windows bilgisayarınıza indirin ve dosya üstverilerinizi tek yerden yönetin.</p><a class="button button-primary" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip"><span data-i18n="ctaButton">v1.0.0 paketini indir</span><span aria-hidden="true">↓</span></a><p class="download-note" data-i18n="downloadNote">ZIP arşivini çıkarın; MetaForgeSetup.exe dosyasını payload klasörüyle aynı dizinde tutun.</p></div></section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><img class="brand-image" src="/MetaForge/assets/MetaForge-Icon.ico" alt="" width="32" height="32"><span>MetaForge</span></a><p data-i18n="footerText">Dosya üstverisi yönetimi için Windows masaüstü aracı.</p><div class="footer-bottom"><span>© <span id="year"></span> MetaForge</span><span data-i18n="footerMade">Bağımsız bir yazılım projesi</span><a href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/muratdemir14/MetaForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="licenseLink">MIT Lisansı</a></div></footer>
+  <script src="/MetaForge/assets/js/main.js" defer></script>
+  <script>/* GitHub Pages nested-path fallback uses the same root asset URLs. */</script>
+</body>
+</html>
