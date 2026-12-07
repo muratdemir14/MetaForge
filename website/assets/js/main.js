@@ -38,7 +38,7 @@ function syncSeoMetadata(){
  const setMeta=(selector,value,attribute="content")=>{
   let element=document.querySelector(selector);
   if(!element){
-   const match=selector.match(/^meta\\[(name|property)="([^"]+)"\\]$/);
+   const match=selector.match(/^meta\[(name|property)="([^"]+)"\]$/);
    if(match){element=document.createElement("meta");element.setAttribute(match[1],match[2]);document.head.appendChild(element);}
   }
   if(element)element.setAttribute(attribute,value);
