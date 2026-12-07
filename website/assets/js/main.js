@@ -2,26 +2,26 @@ const translations = {"tr":{"navFeatures":"Özellikler","navFormats":"Biçimler"
 const DEFAULT_COLOR="9B8CFF", BASE="/MetaForge";
 const languageToggle=document.getElementById("languageToggle"),menuToggle=document.getElementById("menuToggle"),siteNav=document.getElementById("siteNav");
 const themeToggle=document.getElementById("themeToggle"),themePanel=document.getElementById("themePanel"),colorPicker=document.getElementById("colorPicker"),colorHex=document.getElementById("colorHex"),themeSwatch=document.getElementById("themeSwatch");
-let currentLanguage="tr",currentColor=DEFAULT_COLOR,extraSegments=[];
+let currentLanguage="tr",currentColor=DEFAULT_COLOR,currentSection="";
+const knownSections=["features","formats","privacy"];
 function parseRoute(){
  let parts=location.pathname.split("/").filter(Boolean);
  if(parts[0]==="MetaForge")parts.shift();
- let lang=null,color=null;
- if(parts[0]==="tr"||parts[0]==="en")lang=parts.shift();
- if(parts[0]&&/^[0-9a-fA-F]{6}$/.test(parts[0]))color=parts.shift().toUpperCase();
- extraSegments=parts;
- return {lang,color};
+ let lang=parts[0]==="tr"||parts[0]==="en"?parts.shift():null;
+ let colorIndex=parts.findIndex(p=>/^[0-9a-fA-F]{6}$/.test(p));
+ let color=colorIndex>=0?parts.splice(colorIndex,1)[0].toUpperCase():null;
+ let section=parts.find(p=>knownSections.includes(p))||"";
+ return {lang,color,section};
 }
-function routeUrl(lang=currentLanguage,color=currentColor){
- const parts=[];
- if(lang)parts.push(lang);
+function routeUrl(lang=currentLanguage,color=currentColor,section=currentSection){
+ const parts=[lang];
  if(color&&color!==DEFAULT_COLOR)parts.push(color);
- parts.push(...extraSegments);
- return BASE+"/"+(parts.length?parts.join("/"):"");
+ if(section&&knownSections.includes(section))parts.push(section);
+ return BASE+"/"+parts.join("/");
 }
-function applyRoute({replace=false}={}){
- const next=routeUrl();
- if(location.pathname!==next){history[replace?"replaceState":"pushState"]({},"",next);}
+function updateRoute({replace=false}={}){
+ const target=routeUrl();
+ if(location.pathname!==target)history[replace?"replaceState":"pushState"]({}, "", target);
 }
 function setLanguage(language,{updateUrl=true}={}){
  currentLanguage=language==="en"?"en":"tr";
@@ -31,7 +31,7 @@ function setLanguage(language,{updateUrl=true}={}){
  languageToggle.setAttribute("aria-label",currentLanguage==="tr"?"Switch language to English":"Dili Türkçeye değiştir");
  menuToggle.setAttribute("aria-label",siteNav.classList.contains("open")?translations[currentLanguage].menuClose:translations[currentLanguage].menuOpen);
  document.title=currentLanguage==="tr"?"MetaForge — Dosya üstverisi kontrolünüzde":"MetaForge — File metadata, under control";
- if(updateUrl)applyRoute();
+ if(updateUrl)updateRoute();
 }
 function validColor(value){return /^[0-9a-fA-F]{6}$/.test(value)}
 function setColor(value,{updateUrl=true}={}){
@@ -41,13 +41,26 @@ function setColor(value,{updateUrl=true}={}){
  document.documentElement.style.setProperty("--user-accent",color);
  document.documentElement.style.setProperty("--accent",color);
  document.documentElement.style.setProperty("--accent2",color);
+ document.documentElement.style.setProperty("--mint",color);
  colorPicker.value=color;colorHex.value=currentColor;themeSwatch.style.background=color;
- if(updateUrl)applyRoute();
+ if(updateUrl)updateRoute();
  return true;
+}
+function goToSection(section,{replace=false,scroll=true}={}){
+ if(!knownSections.includes(section))return;
+ currentSection=section;
+ updateRoute({replace});
+ const target=document.getElementById(section);
+ if(scroll&&target)target.scrollIntoView({behavior:"smooth",block:"start"});
 }
 languageToggle.addEventListener("click",()=>setLanguage(currentLanguage==="tr"?"en":"tr"));
 menuToggle.addEventListener("click",()=>{const open=siteNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?translations[currentLanguage].menuClose:translations[currentLanguage].menuOpen);});
-siteNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+siteNav.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",e=>{
+ const section=a.getAttribute("href").slice(1);
+ if(knownSections.includes(section)){e.preventDefault();goToSection(section);}
+ siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");
+}));
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();currentSection="";updateRoute();window.scrollTo({top:0,behavior:"smooth"});}));
 themeToggle.addEventListener("click",()=>{const open=themePanel.hidden;themePanel.hidden=!open;themeToggle.setAttribute("aria-expanded",String(open));});
 colorPicker.addEventListener("input",()=>colorHex.value=colorPicker.value.slice(1).toUpperCase());
 colorHex.addEventListener("input",()=>{const v=colorHex.value.replace(/^#/,"");if(validColor(v))colorPicker.value="#"+v;});
@@ -55,13 +68,15 @@ document.getElementById("applyColor").addEventListener("click",()=>{if(setColor(
 document.getElementById("resetColor").addEventListener("click",()=>{setColor(DEFAULT_COLOR);themePanel.hidden=true;themeToggle.setAttribute("aria-expanded","false");});
 document.addEventListener("click",e=>{if(!e.target.closest(".theme-control")){themePanel.hidden=true;themeToggle.setAttribute("aria-expanded","false");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){siteNav.classList.remove("open");themePanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");themeToggle.setAttribute("aria-expanded","false");}});
-function loadPath(){
+function loadPath({scroll=true}={}){
  const route=parseRoute();
  const inferred=(navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en";
+ currentSection=route.section||"";
  setLanguage(route.lang||inferred,{updateUrl:false});
  setColor(route.color||DEFAULT_COLOR,{updateUrl:false});
- if(!route.lang&&!route.color)applyRoute({replace:true});
+ if(!route.lang)updateRoute({replace:true});
+ if(scroll&&currentSection){requestAnimationFrame(()=>document.getElementById(currentSection)?.scrollIntoView({behavior:"instant",block:"start"}));}
 }
-window.addEventListener("popstate",loadPath);
+window.addEventListener("popstate",()=>loadPath());
 loadPath();
 document.getElementById("year").textContent=new Date().getFullYear();
