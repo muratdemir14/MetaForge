@@ -1,0 +1,1 @@
+# MetaForge product video\n\nUpload the product walkthrough video into this folder using the exact filename `MetaForge-Demo.mp4`.\n\nRecommended format: MP4 (H.264 video + AAC audio), 1080p or lower, optimized for web delivery. The website includes a native video player that will display this file when present.
