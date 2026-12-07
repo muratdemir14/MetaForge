@@ -73,3 +73,21 @@
   .property-row{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.button:hover,.feature-card:hover{transform:none}}
+
+/* Consistent crisp line icon system */
+.feature-icon,.file-icon,.privacy-symbol{display:grid;place-items:center}
+.feature-icon svg,.file-icon svg,.privacy-symbol svg,.button-icon svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feature-icon{width:44px;height:44px;border:1px solid rgba(173,158,255,.18);border-radius:12px;background:linear-gradient(145deg,rgba(157,140,255,.18),rgba(111,140,255,.08));color:#c7bdff;box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.feature-card:hover .feature-icon{color:#e0dbff;border-color:rgba(190,177,255,.42);background:rgba(155,140,255,.2)}
+.file-icon svg{width:19px;height:19px}
+.privacy-symbol svg{width:31px;height:31px}
+.button-icon{display:inline-flex;align-items:center;justify-content:center}
+.button-icon svg{width:16px;height:16px;stroke-width:2}
+.preview-add{font-size:0;position:relative}
+.preview-add::before,.preview-add::after{content:"";position:absolute;width:11px;height:1.5px;border-radius:2px;background:#c4baff}
+.preview-add::after{transform:rotate(90deg)}
+.side-line{position:relative}
+.side-line.active::after{content:"";position:absolute;inset:5px;border:1.4px solid #d0c7ff;border-radius:2px}
+.side-line:not(.active)::after{content:"";position:absolute;inset:5px;border:1.3px solid #9aa7ba;border-radius:2px;opacity:.65}
+.side-line:nth-of-type(3)::after{border-radius:50%}
+@media(max-width:600px){.feature-icon{width:41px;height:41px}}
