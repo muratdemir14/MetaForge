@@ -82,7 +82,4 @@ function loadPath({scroll=true}={}){
 window.addEventListener("popstate",()=>loadPath());
 loadPath();
 document.getElementById("year").textContent=new Date().getFullYear();
-const screenshot=document.getElementById("appScreenshot"), screenshotEmpty=document.getElementById("screenshotEmpty");
-if(screenshot){screenshot.addEventListener("load",()=>screenshotEmpty.hidden=true);screenshot.addEventListener("error",()=>{screenshot.hidden=true;screenshotEmpty.hidden=false;});}
-const demoVideo=document.getElementById("appDemoVideo"), videoEmpty=document.getElementById("videoEmpty");
-if(demoVideo){demoVideo.addEventListener("loadedmetadata",()=>videoEmpty.hidden=true);demoVideo.addEventListener("error",()=>{demoVideo.hidden=true;videoEmpty.hidden=false;});}
+const demoVideo=document.getElementById("appDemoVideo");\nif(demoVideo){demoVideo.addEventListener("error",()=>{const frame=demoVideo.closest(".video-frame");if(frame)frame.classList.add("video-unavailable");});}
