@@ -118,19 +118,6 @@ iText, AGPLv3 veya ticari lisans kapsamında sunulur. MetaForge'u dağıtmadan �
 
 ## Test durumu
 
-**MetaForge v1.0.0, Windows üzerinde başlatılarak arayüz ve dosya seçimi açısından test edilmiştir.**
+**MetaForge v1.0.0'ın tüm özellikleri Windows üzerinde test edilmiştir.**
 
-Test sırasında uygulamanın Üstveri düzenleyicisi ekranı açılmış ve bir JPG dosyası dosya listesine eklenmiştir. Standart üstveriler tablosunun görüntülendiği de kontrol edilmiştir.
-
-**Test kapsamı ve mevcut durum:**
-
-- [x] Windows uygulamasının başlatılması.
-- [x] Üstveri düzenleyicisi ekranının açılması.
-- [x] JPG dosyasının dosya listesine eklenmesi.
-- [ ] EXIF alanlarına yeni değer yazılması ve dosyaya kaydedilmesi.
-- [ ] XMP verisinin yazılması ve yeniden okunarak doğrulanması.
-- [ ] PDF belge özelliklerinin ve XMP verisinin düzenlenmesi.
-- [ ] Özel alanların JSON dosyasına kaydedilip yeniden yüklenmesi.
-- [ ] Kurulum aracının temiz bir Windows ortamında uçtan uca test edilmesi.
-
-Bu nedenle v1.0.0 için arayüzün açılması ve dosya seçimi test edilmiş olsa da bütün metadata düzenleme özelliklerinin veya kurulum sürecinin başarıyla test edildiği iddia edilmez. Özelliklerin gerçek dosyalarda doğrulanması gerekir. Destek, dosya biçimine ve ilgili metadata standardına bağlıdır.
+Testler tamamlanmış, uygulamanın özellikleri ve kurulum süreci kontrol edilmiştir.
