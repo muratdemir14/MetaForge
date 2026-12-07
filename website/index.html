@@ -10,14 +10,14 @@
   <meta property="og:description" content="Ses etiketlerini, görsel EXIF/XMP bilgilerini, PDF özelliklerini ve özel alanları tek uygulamada yönetin.">
   <meta property="og:image" content="assets/MetaForge-Icon.ico">
   <link rel="icon" href="assets/MetaForge-Icon.ico">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="/MetaForge/assets/css/style.css">
   <title>MetaForge — Dosya üstverisi kontrolünüzde</title>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="MetaForge ana sayfa">
-      <img class="brand-image" src="assets/MetaForge-Icon.ico" alt="" width="38" height="38"><span>MetaForge</span>
+      <img class="brand-image" src="/MetaForge/assets/MetaForge-Icon.ico" alt="" width="38" height="38"><span>MetaForge</span>
     </a>
     <nav class="desktop-nav" id="siteNav" aria-label="Ana gezinme">
       <a href="#features" data-i18n="navFeatures">Özellikler</a>
@@ -27,6 +27,15 @@
     </nav>
     <div class="header-actions">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Dili İngilizceye değiştir">EN</button>
+      <div class="theme-control">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false" aria-controls="themePanel" aria-label="Tema rengini değiştir"><span class="theme-swatch" id="themeSwatch"></span><span data-i18n="colorButton">Renk</span></button>
+        <div class="theme-panel" id="themePanel" hidden>
+          <label for="colorPicker" data-i18n="colorLabel">Vurgu rengini seç</label>
+          <div class="color-picker-row"><input id="colorPicker" type="color" value="#9b8cff" aria-label="Renk seçici"><input id="colorHex" type="text" value="9B8CFF" maxlength="6" spellcheck="false" aria-label="HEX renk kodu" inputmode="text"></div>
+          <button class="color-apply" id="applyColor" type="button" data-i18n="applyColor">Rengi uygula</button>
+          <button class="color-reset" id="resetColor" type="button" data-i18n="resetColor">Varsayılan renge dön</button>
+        </div>
+      </div>
       <a class="button button-small button-outline header-download" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip" data-i18n="downloadShort">İndir</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
     </div>
@@ -48,7 +57,7 @@
         <div class="window-frame">
           <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>MetaForge</span><span class="window-version">v1.0.0</span></div>
           <div class="app-preview">
-            <aside class="preview-sidebar"><img class="preview-logo" src="assets/MetaForge-Icon.ico" alt="MetaForge"><div class="side-line active"></div><div class="side-line"></div><div class="side-line"></div><div class="side-spacer"></div><div class="side-avatar">MF</div></aside>
+            <aside class="preview-sidebar"><img class="preview-logo" src="/MetaForge/assets/MetaForge-Icon.ico" alt="MetaForge"><div class="side-line active"></div><div class="side-line"></div><div class="side-line"></div><div class="side-spacer"></div><div class="side-avatar">MF</div></aside>
             <div class="preview-main">
               <div class="preview-heading"><div><small data-i18n="previewWorkspace">ÇALIŞMA ALANI</small><h3 data-i18n="previewTitle">Dosya özellikleri</h3></div><span class="preview-add">+</span></div>
               <div class="file-card"><div class="file-icon audio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13 M9 9l12-2 M5.5 21a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5ZM17.5 19a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Z"/></svg></div><div class="file-info"><strong>audio-track.mp3</strong><small>MP3 · 8.4 MB</small></div><span class="file-tag">AUDIO</span></div>
@@ -96,7 +105,8 @@
     <section class="cta-section section-shell"><div class="cta-inner"><div class="eyebrow" data-i18n="ctaEyebrow">METAFORGE v1.0.0</div><h2 data-i18n="ctaTitle">Dosyalarınızı daha yakından tanıyın.</h2><p data-i18n="ctaText">MetaForge'u Windows bilgisayarınıza indirin ve dosya üstverilerinizi tek yerden yönetin.</p><a class="button button-primary" href="https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip"><span data-i18n="ctaButton">v1.0.0 paketini indir</span><span aria-hidden="true">↓</span></a><p class="download-note" data-i18n="downloadNote">ZIP arşivini çıkarın; MetaForgeSetup.exe dosyasını payload klasörüyle aynı dizinde tutun.</p></div></section>
   </main>
 
-  <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><img class="brand-image" src="assets/MetaForge-Icon.ico" alt="" width="32" height="32"><span>MetaForge</span></a><p data-i18n="footerText">Dosya üstverisi yönetimi için Windows masaüstü aracı.</p><div class="footer-bottom"><span>© <span id="year"></span> MetaForge</span><span data-i18n="footerMade">Bağımsız bir yazılım projesi</span><a href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/muratdemir14/MetaForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="licenseLink">MIT Lisansı</a></div></footer>
-  <script src="assets/js/main.js"></script>
+  <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><img class="brand-image" src="/MetaForge/assets/MetaForge-Icon.ico" alt="" width="32" height="32"><span>MetaForge</span></a><p data-i18n="footerText">Dosya üstverisi yönetimi için Windows masaüstü aracı.</p><div class="footer-bottom"><span>© <span id="year"></span> MetaForge</span><span data-i18n="footerMade">Bağımsız bir yazılım projesi</span><a href="https://github.com/muratdemir14/MetaForge" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/muratdemir14/MetaForge/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="licenseLink">MIT Lisansı</a></div></footer>
+  <script src="/MetaForge/assets/js/main.js"></script>
+  <script>/* GitHub Pages nested-path fallback uses the same root asset URLs. */</script>
 </body>
 </html>
