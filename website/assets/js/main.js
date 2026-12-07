@@ -82,4 +82,5 @@ function loadPath({scroll=true}={}){
 window.addEventListener("popstate",()=>loadPath());
 loadPath();
 document.getElementById("year").textContent=new Date().getFullYear();
-const demoVideo=document.getElementById("appDemoVideo");\nif(demoVideo){demoVideo.addEventListener("error",()=>{const frame=demoVideo.closest(".video-frame");if(frame)frame.classList.add("video-unavailable");});}
+const demoVideo=document.getElementById("appDemoVideo");
+if(demoVideo){demoVideo.addEventListener("error",()=>{const frame=demoVideo.closest(".video-frame");if(frame)frame.classList.add("video-unavailable");});}
