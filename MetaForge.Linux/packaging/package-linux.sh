@@ -81,7 +81,8 @@ cp -a . %{buildroot}/
 /usr/share/applications/metaforge.desktop
 /usr/share/icons/hicolor/scalable/apps/metaforge.svg
 SPEC
-rpmbuild --target "$RPM_ARCH" -bb --define "_topdir $RPM_TOP" "$RPM_TOP/SPECS/metaforge.spec"
+# Do not generate an automatic debuginfo subpackage for this self-contained application.
+rpmbuild --target "$RPM_ARCH" --define "_topdir $RPM_TOP" --define "debug_package %{nil}" -bb "$RPM_TOP/SPECS/metaforge.spec"
 find "$RPM_TOP/RPMS" -type f -name '*.rpm' -exec cp {} "$OUT/MetaForge-$VERSION-$RID.rpm" \;
 
 echo "Created packages:"
