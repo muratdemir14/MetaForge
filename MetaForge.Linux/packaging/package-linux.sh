@@ -6,6 +6,7 @@ PUBLISH_DIR="${2:?Missing publish directory}"
 VERSION="${3:-1.0.0}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STAGE="$ROOT_DIR/package-stage"
+RPM_STAGE="$ROOT_DIR/rpm-package-stage"
 OUT="$ROOT_DIR/packages"
 APP="$STAGE/opt/metaforge"
 ARCH="amd64"
@@ -22,7 +23,7 @@ test -x "$PUBLISH_DIR/MetaForge.Linux" || {
   exit 1
 }
 
-rm -rf "$STAGE"
+rm -rf "$STAGE" "$RPM_STAGE"
 mkdir -p "$APP" "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/scalable/apps" "$OUT"
 install -m 0755 "$PUBLISH_DIR/MetaForge.Linux" "$APP/MetaForge.Linux"
 install -m 0755 /dev/stdin "$STAGE/usr/bin/metaforge" <<'LAUNCHER'
@@ -47,11 +48,13 @@ Depends: libc6, libgcc-s1, libstdc++6, libfontconfig1, libfreetype6, libx11-6, l
 CONTROL
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT/MetaForge-$VERSION-$RID.deb"
 
-# RPM package
+# RPM package: stage only runtime files, never Debian control metadata.
+mkdir -p "$RPM_STAGE"
+cp -a "$STAGE/opt" "$STAGE/usr" "$RPM_STAGE/"
 RPM_TOP="$ROOT_DIR/rpmbuild"
 rm -rf "$RPM_TOP"
 mkdir -p "$RPM_TOP"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
-tar -czf "$RPM_TOP/SOURCES/metaforge-$VERSION.tar.gz" -C "$STAGE" .
+tar -czf "$RPM_TOP/SOURCES/metaforge-$VERSION.tar.gz" -C "$RPM_STAGE" .
 cat > "$RPM_TOP/SPECS/metaforge.spec" <<SPEC
 Name:           metaforge
 Version:        $VERSION
