@@ -1,4 +1,4 @@
-name: MetaForge Linux Build
+name: MetaForge Linux Installers
 
 on:
   push:
@@ -20,8 +20,8 @@ permissions:
   contents: read
 
 jobs:
-  publish:
-    name: Build ${{ matrix.rid }}
+  package:
+    name: Build installers (${{ matrix.rid }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -34,36 +34,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up .NET
+      - name: Set up .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+
+      - name: Install RPM packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm
 
       - name: Restore
         run: dotnet restore MetaForge.Linux/MetaForge.Linux.csproj
 
       - name: Publish self-contained application
-        run: >
-          dotnet publish MetaForge.Linux/MetaForge.Linux.csproj
-          --configuration Release
-          --runtime ${{ matrix.rid }}
-          --self-contained true
-          --output publish/${{ matrix.rid }}
-          -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:PublishTrimmed=false
-          -p:DebugType=None
-          -p:DebugSymbols=false
-
-      - name: Create Linux archive
         run: |
-          tar -czf MetaForge-Linux-${{ matrix.rid }}.tar.gz \
-            -C publish/${{ matrix.rid }} MetaForge.Linux
+          dotnet publish MetaForge.Linux/MetaForge.Linux.csproj \
+            --configuration Release \
+            --runtime ${{ matrix.rid }} \
+            --self-contained true \
+            --output publish/${{ matrix.rid }} \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:PublishTrimmed=false \
+            -p:DebugType=None \
+            -p:DebugSymbols=false
 
-      - name: Upload build artifact
+      - name: Build Debian and RPM installers
+        run: |
+          chmod +x MetaForge.Linux/packaging/package-linux.sh
+          MetaForge.Linux/packaging/package-linux.sh \
+            ${{ matrix.rid }} \
+            "$PWD/publish/${{ matrix.rid }}" \
+            "1.0.0"
+
+      - name: Upload Linux installers
         uses: actions/upload-artifact@v4
         with:
-          name: MetaForge-Linux-${{ matrix.rid }}
-          path: MetaForge-Linux-${{ matrix.rid }}.tar.gz
+          name: MetaForge-Linux-Installers-${{ matrix.rid }}
+          path: |
+            packages/*.deb
+            packages/*.rpm
           if-no-files-found: error
           retention-days: 14
