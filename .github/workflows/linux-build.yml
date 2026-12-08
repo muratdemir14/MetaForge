@@ -1,0 +1,69 @@
+name: MetaForge Linux Build
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+    paths:
+      - "MetaForge.Linux/**"
+      - "EmbeddedMetadataService.cs"
+      - ".github/workflows/linux-build.yml"
+  pull_request:
+    paths:
+      - "MetaForge.Linux/**"
+      - "EmbeddedMetadataService.cs"
+      - ".github/workflows/linux-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build ${{ matrix.rid }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid:
+          - linux-x64
+          - linux-arm64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore MetaForge.Linux/MetaForge.Linux.csproj
+
+      - name: Publish self-contained application
+        run: >
+          dotnet publish MetaForge.Linux/MetaForge.Linux.csproj
+          --configuration Release
+          --runtime ${{ matrix.rid }}
+          --self-contained true
+          --output publish/${{ matrix.rid }}
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:PublishTrimmed=false
+          -p:DebugType=None
+          -p:DebugSymbols=false
+
+      - name: Create Linux archive
+        run: |
+          tar -czf MetaForge-Linux-${{ matrix.rid }}.tar.gz \
+            -C publish/${{ matrix.rid }} MetaForge.Linux
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetaForge-Linux-${{ matrix.rid }}
+          path: MetaForge-Linux-${{ matrix.rid }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14
