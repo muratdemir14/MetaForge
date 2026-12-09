@@ -134,9 +134,9 @@ Linux uygulaması **self-contained .NET 8** olarak yayımlanır. .NET çalışma
 Komutları depo kök dizininde PowerShell üzerinden çalıştırın:
 
 ```powershell
-dotnet restore .\\MetaForge.csproj
-dotnet build .\\MetaForge.csproj -c Release
-dotnet run --project .\\MetaForge.csproj
+dotnet restore .\MetaForge.csproj
+dotnet build .\MetaForge.csproj -c Release
+dotnet run --project .\MetaForge.csproj
 ```
 
 ### Linux uygulaması
@@ -151,9 +151,9 @@ dotnet run --project MetaForge.Linux/MetaForge.Linux.csproj
 Linux için self-contained x64 yayımlama örneği:
 
 ```bash
-dotnet publish MetaForge.Linux/MetaForge.Linux.csproj \\
-  --configuration Release \\
-  --runtime linux-x64 \\
+dotnet publish MetaForge.Linux/MetaForge.Linux.csproj \
+  --configuration Release \
+  --runtime linux-x64 \
   --self-contained true
 ```
 
