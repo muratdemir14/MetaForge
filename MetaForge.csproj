@@ -6,11 +6,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MetaForge</AssemblyName>
-    <ApplicationIcon>Assets\\MetaForge-Icon.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\MetaForge-Icon.ico</ApplicationIcon>
     <RootNamespace>MetaForge</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Assets\\MetaForge-Icon.ico" />
+    <Resource Include="Assets\MetaForge-Icon.ico" />
     <Compile Remove="Setup/**/*.cs" />
     <Page Remove="Setup/**/*.xaml" />
     <ApplicationDefinition Remove="Setup/App.xaml" />
