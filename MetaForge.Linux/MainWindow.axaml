@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MetaForge.Linux.MainWindow"
+        Title="MetaForge"
+        Width="1000"
+        Height="720"
+        MinWidth="760"
+        MinHeight="560"
+        Background="#0B1020">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="28">
+    <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,22">
+      <TextBlock Text="MetaForge" FontSize="30" FontWeight="Bold" Foreground="#F4F7FF" />
+      <TextBlock Text="Embedded and companion metadata editor" FontSize="14" Foreground="#9AA8C2" />
+    </StackPanel>
+
+    <Border Grid.Row="1" Background="#121B2E" BorderBrush="#263550"
+            BorderThickness="1" CornerRadius="16" Padding="22">
+      <Grid RowDefinitions="Auto,Auto,*" RowSpacing="16">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Selected file" FontWeight="SemiBold" Foreground="#E8EEFA" />
+            <TextBlock x:Name="FileNameText" Text="No file selected" Foreground="#9AA8C2"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="Open file" Click="OpenFile_Click"
+                  Padding="22,10" />
+        </Grid>
+
+        <Border Grid.Row="1" Height="1" Background="#263550" />
+
+        <TabControl Grid.Row="2">
+          <TabItem Header="Standard metadata">
+            <Grid RowDefinitions="Auto,*" RowSpacing="12" Margin="0,14,0,0">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Embedded metadata" FontSize="18" FontWeight="SemiBold" Foreground="#F4F7FF" />
+                <TextBlock x:Name="FormatText" Grid.Column="1" Text="Waiting for a file"
+                           Foreground="#8FA3C7" VerticalAlignment="Center" />
+              </Grid>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="MetadataFields" Spacing="14" />
+              </ScrollViewer>
+            </Grid>
+          </TabItem>
+          <TabItem Header="Custom metadata">
+            <Grid RowDefinitions="Auto,*" RowSpacing="12" Margin="0,14,0,0">
+              <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock Text="Companion JSON fields" FontSize="18" FontWeight="SemiBold" Foreground="#F4F7FF" />
+                <Button Grid.Column="1" Content="Add field" Click="AddCustom_Click" Margin="0,0,8,0" />
+                <Button Grid.Column="2" Content="Save custom" Click="SaveCustom_Click" />
+              </Grid>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="CustomFields" Spacing="10" />
+              </ScrollViewer>
+            </Grid>
+          </TabItem>
+        </TabControl>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,18,0,0">
+      <TextBlock x:Name="StatusText" Text="Open any file to inspect supported metadata or add companion fields."
+                 Foreground="#9AA8C2" VerticalAlignment="Center"
+                 TextWrapping="Wrap" />
+      <Button Grid.Column="1" x:Name="SaveButton" Content="Save standard metadata"
+              Click="Save_Click" IsEnabled="False" Padding="22,11" />
+    </Grid>
+  </Grid>
+</Window>
