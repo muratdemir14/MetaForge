@@ -22,7 +22,7 @@
 ## What it does
 - Edits supported standard audio tags using TagLib#.
 - Edits supported EXIF fields and XMP packets in JPEG, TIFF and PNG images using Magick.NET.
-- Edits PDF document properties and supported XMP metadata using iText.
+- Edits PDF document properties and supported XMP metadata using Aspose.PDF FOSS.
 - Stores custom key-value metadata in a companion JSON file next to the original file; custom fields are not embedded into the original file.
 - Exports selected-file metadata as a UTF-8 text report.
 - Supports batch application of custom fields to multiple selected files.

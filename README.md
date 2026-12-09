@@ -4,7 +4,7 @@
 
 - **Windows:** WPF ve .NET 8
 - **Linux:** Avalonia UI ve .NET 8
-- **Lisans:** MIT (iText bağımlılığı için ayrıca lisans notuna bakın)
+- **Lisans:** MIT
 
 ## İndir
 
@@ -63,7 +63,7 @@ Magick.NET aracılığıyla JPEG, TIFF ve PNG dosyalarında desteklenen EXIF ala
 
 ### PDF belgeleri
 
-iText aracılığıyla PDF belge özellikleri ve XMP üstverisi yazılır. Şifrelenmiş, dijital imzalı, bozuk veya izinleri kısıtlanmış PDF dosyaları düzenlenemeyebilir. Dijital imzalı bir PDF'yi değiştirmek imzayı geçersiz kılar.
+Aspose.PDF FOSS aracılığıyla PDF belge özellikleri ve desteklenen XMP üstverisi okunur ve yazılır. Şifrelenmiş, dijital imzalı, bozuk veya izinleri kısıtlanmış PDF dosyaları düzenlenemeyebilir. Dijital imzalı bir PDF'yi değiştirmek imzayı geçersiz kılar.
 
 ### Özel alanlar
 
@@ -210,8 +210,5 @@ MetaForge/
 - [Avalonia UI](https://avaloniaui.net/) — Linux masaüstü arayüzü.
 - [TagLib#](https://github.com/mono/taglib-sharp) / TagLibSharp — desteklenen ses üstverilerini okuma ve yazma.
 - [Magick.NET](https://github.com/dlemstra/Magick.NET) — görsel EXIF/XMP üstverileri.
-- [iText](https://itextpdf.com/) — PDF belge özellikleri ve XMP üstverisi.
+- [Aspose.PDF FOSS](https://github.com/aspose-pdf-foss/Aspose.PDF-FOSS-for-.NET) — PDF belge özellikleri ve XMP üstverisi (MIT).
 
-### iText lisans notu
-
-iText, AGPLv3 veya ticari lisans kapsamında sunulur. MetaForge'u dağıtmadan önce lisans koşullarını inceleyin. Kapalı kaynaklı veya özel mülk bir dağıtım için ticari lisans gerekebilir; dağıtım modelinizin AGPLv3 koşullarıyla uyumlu olduğundan emin olun.

@@ -1,9 +1,7 @@
+using Aspose.Pdf;
 using ImageMagick;
-using iText.Kernel.Pdf;
-using iText.Kernel.XMP;
 using System.IO;
 using System.Text;
-using System.Xml.Linq;
 
 namespace MetaForge;
 
@@ -70,17 +68,17 @@ public static class EmbeddedMetadataService
 
     public static Dictionary<string, string> ReadPdf(string path)
     {
-        using var pdf = new PdfDocument(new PdfReader(path));
-        var info = pdf.GetDocumentInfo();
+        using var pdf = Document.Open(path);
+        var info = pdf.Info;
 
         return new Dictionary<string, string>
         {
-            ["Title"] = info.GetTitle() ?? "",
-            ["Author"] = info.GetAuthor() ?? "",
-            ["Subject"] = info.GetSubject() ?? "",
-            ["Keywords"] = info.GetKeywords() ?? "",
-            ["Creator"] = info.GetCreator() ?? "",
-            ["Producer"] = info.GetProducer() ?? ""
+            ["Title"] = info.Title ?? "",
+            ["Author"] = info.Author ?? "",
+            ["Subject"] = info.Subject ?? "",
+            ["Keywords"] = info.Keywords ?? "",
+            ["Creator"] = info.Creator ?? "",
+            ["Producer"] = info.Producer ?? ""
         };
     }
 
@@ -89,17 +87,25 @@ public static class EmbeddedMetadataService
         var temp = path + ".metaforge-tmp.pdf";
         try
         {
-            using (var pdf = new PdfDocument(new PdfReader(path), new PdfWriter(temp)))
+            using (var pdf = Document.Open(path))
             {
-                var info = pdf.GetDocumentInfo();
-                info.SetTitle(Get(values, "Title"));
-                info.SetAuthor(Get(values, "Author"));
-                info.SetSubject(Get(values, "Subject"));
-                info.SetKeywords(Get(values, "Keywords"));
-                info.SetCreator(Get(values, "Creator"));
+                var info = pdf.Info;
+                info.Title = Get(values, "Title");
+                info.Author = Get(values, "Author");
+                info.Subject = Get(values, "Subject");
+                info.Keywords = Get(values, "Keywords");
+                info.Creator = Get(values, "Creator");
 
-                var xmp = BuildXmp(values);
-                pdf.SetXmpMetadata(XMPMetaFactory.ParseFromBuffer(Encoding.UTF8.GetBytes(xmp)));
+                // Update MetaForge's existing XMP fields without replacing
+                // unrelated metadata already stored in the document.
+                var metadata = pdf.GetOrCreateMetadata();
+                SetXmp(metadata, "dc:title", Get(values, "Title"));
+                SetXmp(metadata, "dc:creator", Get(values, "Author"));
+                SetXmp(metadata, "dc:description", Get(values, "Subject"));
+                SetXmp(metadata, "pdf:Keywords", Get(values, "Keywords"));
+                SetXmp(metadata, "pdf:Producer", Get(values, "Producer"));
+
+                pdf.Save(temp);
             }
 
             var backup = path + ".metaforge-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
@@ -113,34 +119,12 @@ public static class EmbeddedMetadataService
         }
     }
 
-    private static string BuildXmp(IReadOnlyDictionary<string, string> values)
+    private static void SetXmp(XmpMetadata metadata, string key, string value)
     {
-        XNamespace x = "adobe:ns:meta/";
-        XNamespace rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
-        XNamespace dc = "http://purl.org/dc/elements/1.1/";
-        XNamespace pdf = "http://ns.adobe.com/pdf/3.0/";
-
-        var desc = new XElement(rdf + "Description",
-            new XAttribute(XNamespace.Xmlns + "dc", dc),
-            new XAttribute(XNamespace.Xmlns + "pdf", pdf));
-
-        AddText(desc, dc + "title", Get(values, "Title"));
-        AddText(desc, dc + "creator", Get(values, "Author"));
-        AddText(desc, dc + "description", Get(values, "Subject"));
-        AddText(desc, pdf + "Keywords", Get(values, "Keywords"));
-        AddText(desc, pdf + "Producer", Get(values, "Producer"));
-
-        return new XDocument(
-            new XElement(x + "xmpmeta",
-                new XAttribute(XNamespace.Xmlns + "x", x),
-                new XElement(rdf + "RDF", desc)))
-            .ToString(SaveOptions.DisableFormatting);
-    }
-
-    private static void AddText(XElement parent, XName name, string value)
-    {
-        if (!string.IsNullOrWhiteSpace(value))
-            parent.Add(new XElement(name, value));
+        if (string.IsNullOrWhiteSpace(value))
+            metadata.Remove(key);
+        else
+            metadata.Add(key, new XmpValue(value));
     }
 
     private static void Add(Dictionary<string, string> dict, string key, string? value)

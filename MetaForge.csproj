@@ -16,6 +16,6 @@
     <ApplicationDefinition Remove="Setup/App.xaml" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
-    <PackageReference Include="itext" Version="8.0.5" />
+    <PackageReference Include="Aspose.PDF.FOSS" Version="26.10.0" />
   </ItemGroup>
 </Project>
