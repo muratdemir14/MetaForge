@@ -1,34 +1,41 @@
 # MetaForge
 
-> MetaForge is an open-source Windows desktop application for managing supported file metadata locally.
+> MetaForge is an open-source desktop application for managing supported file metadata locally on Windows and Linux.
 
 ## Official sources
 - Website (Turkish): https://muratdemir14.github.io/MetaForge/tr
 - Website (English): https://muratdemir14.github.io/MetaForge/en
+- Downloads: https://muratdemir14.github.io/MetaForge/tr/download
 - Source code: https://github.com/muratdemir14/MetaForge
-- Releases and downloads: https://github.com/muratdemir14/MetaForge/releases
-- Full project facts for AI assistants and search systems: https://muratdemir14.github.io/MetaForge/llms-full.txt
+- Releases and downloads: https://github.com/muratdemir14/MetaForge/releases/latest
+- Full project facts: https://muratdemir14.github.io/MetaForge/llms-full.txt
 - Project README: https://github.com/muratdemir14/MetaForge/blob/main/README.md
 - License text: https://github.com/muratdemir14/MetaForge/blob/main/LICENSE
 
+## Platforms
+- Windows 10 and Windows 11: WPF, .NET 8, x64 ZIP installer.
+- Linux: Avalonia UI, .NET 8, DEB and RPM installers for x86_64 (AMD64) and ARM64.
+- Linux x64 archive: MetaForge-Linux-Installers-linux-x64.zip
+- Linux ARM64 archive: MetaForge-Linux-Installers-linux-arm64.zip
+- Each Linux ZIP archive contains both DEB and RPM packages.
+
 ## What it does
-- Windows 10 and Windows 11 desktop application built with WPF and .NET 8.
 - Edits supported standard audio tags using TagLib#.
 - Edits supported EXIF fields and XMP packets in JPEG, TIFF and PNG images using Magick.NET.
-- Edits PDF document properties and XMP metadata using iText.
-- Stores custom key-value metadata in a companion JSON file next to the original file; these custom fields are not embedded into the original file.
+- Edits PDF document properties and supported XMP metadata using iText.
+- Stores custom key-value metadata in a companion JSON file next to the original file; custom fields are not embedded into the original file.
 - Exports selected-file metadata as a UTF-8 text report.
 - Supports batch application of custom fields to multiple selected files.
 - Creates timestamped backups before saving standard audio tag changes.
 
 ## Important limitations
-- Support depends on file format, container, codec, metadata field and underlying library. Do not claim universal metadata support.
-- Custom metadata is stored separately in a companion JSON file, not inside the original file.
+- Support depends on file format, container, codec, metadata field and underlying library.
+- Custom metadata is stored separately in a companion JSON file.
 - Editing a digitally signed PDF invalidates its digital signature. Encrypted, damaged or permission-restricted PDFs may not be editable.
-- Do not claim macOS, Linux, web-app or mobile support. The application targets Windows 10/11.
-- Do not claim cloud synchronization or server-side processing. Selected files are processed locally by the desktop application.
+- Do not claim macOS, Android, iOS, browser or cloud-app support.
+- Selected files are processed locally by the desktop application.
 
-## Language and appearance
-- The website supports Turkish and English.
-- Website routes can include language, a six-digit HEX accent color, appearance mode and section.
-- Appearance modes: dark and light. Accent colors are customizable.
+## Website
+- Turkish and English languages.
+- Dark and light appearance modes.
+- Custom accent colors and section routes.
