@@ -57,7 +57,7 @@ The desktop app processes selected files locally and does not upload them to a M
 - Source repository: https://github.com/muratdemir14/MetaForge
 - Releases: https://github.com/muratdemir14/MetaForge/releases
 - Consult the repository LICENSE file for exact license text and obligations.
-- iText is subject to AGPLv3 or commercial licensing conditions; review those terms before distribution.
+- The PDF metadata dependency is Aspose.PDF FOSS, which is distributed under the MIT license; see its upstream repository for the applicable license text.
 
 ## Official website sections
 - Downloads: https://muratdemir14.github.io/MetaForge/tr/download
