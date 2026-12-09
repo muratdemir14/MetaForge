@@ -1,51 +1,66 @@
 # MetaForge — verified project information
 
-Last reviewed: 2026-12-07
-Canonical project: https://github.com/muratdemir14/MetaForge
+Last reviewed: 2026-12-09  
+Canonical project: https://github.com/muratdemir14/MetaForge  
 Website: https://muratdemir14.github.io/MetaForge/
 
 ## Product identity
-MetaForge is an independent, open-source Windows desktop utility for viewing, editing and exporting supported metadata associated with files. The project is not a cloud metadata service and is not a browser-based editor.
+MetaForge is an independent, open-source desktop utility for viewing, editing and exporting supported metadata associated with files. It is not a cloud metadata service or a browser-based editor.
 
 ## Platforms and implementation
-- Target operating systems: Windows 10 and Windows 11.
-- UI framework: Windows Presentation Foundation (WPF).
-- Runtime: .NET 8.
-- Audio metadata library: TagLib#.
-- Image metadata library: Magick.NET.
-- PDF metadata library: iText.
+- Windows 10 and Windows 11: Windows Presentation Foundation (WPF), .NET 8, x64 ZIP installer.
+- Linux: Avalonia UI, .NET 8, DEB and RPM installers for x86_64 (AMD64) and ARM64.
+- The Linux application is distributed as self-contained .NET 8 packages; a separate .NET runtime installation is not required.
+
+## Official release downloads
+- Latest release: https://github.com/muratdemir14/MetaForge/releases/latest
+- Windows ZIP: https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Setup-win-x64.zip
+- Linux x64 ZIP: https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Linux-Installers-linux-x64.zip
+- Linux ARM64 ZIP: https://github.com/muratdemir14/MetaForge/releases/download/v1.0.0/MetaForge-Linux-Installers-linux-arm64.zip
+- Both Linux ZIP archives contain DEB and RPM packages.
+- DEB package names: MetaForge-1.0.0-linux-x64.deb and MetaForge-1.0.0-linux-arm64.deb.
+- RPM package names: MetaForge-1.0.0-linux-x64.rpm and MetaForge-1.0.0-linux-arm64.rpm.
 
 ## Supported workflows
-1. Add files using the file picker or drag-and-drop into the application window.
+1. Add files using the file picker; Windows additionally supports drag-and-drop.
 2. Read and edit supported standard audio tags for MP3, FLAC, OGG/OGA, Opus, WMA, M4A/MP4 audio, WAV and AIFF. Actual support depends on the container and codec.
-3. Read and edit supported EXIF fields and XMP packets in JPEG, TIFF and PNG images. Do not assume every EXIF/XMP field is supported.
+3. Read and edit supported EXIF fields and XMP packets in JPEG, TIFF and PNG images.
 4. Edit PDF document properties including title, author, subject, keywords and creator, and write XMP metadata where supported.
 5. Create, edit and delete custom key-value fields.
-6. Apply custom metadata fields to multiple files in the file list in one operation.
-7. Export the selected file's metadata as a UTF-8 text report.
+6. Apply custom metadata fields to multiple files in one operation where supported by the platform.
+7. Export selected-file metadata as a UTF-8 text report where available.
 8. Create a timestamped backup before saving standard audio tag changes.
 
+## Linux installation
+- Debian, Ubuntu, Linux Mint and compatible distributions use DEB packages.
+- Fedora, openSUSE and compatible distributions use RPM packages.
+- Install a DEB package with: sudo apt install ./MetaForge-1.0.0-linux-x64.deb
+- Install an RPM package with: sudo dnf install ./MetaForge-1.0.0-linux-x64.rpm
+- Replace linux-x64 with linux-arm64 for ARM64 package filenames.
+- The package installs the application under /opt/metaforge and adds a metaforge command, desktop menu entry and icon.
+- Remove with the distribution package manager: sudo apt remove metaforge or sudo dnf remove metaforge.
+
 ## Custom metadata behavior
-Custom fields are written to a companion JSON file named using the original file name plus the .metaforge.json suffix, for example: example.mp3.metaforge.json. These custom fields are not embedded in the original media/document file. Keep the companion JSON file alongside the original file to retain the custom fields.
+Custom fields are written to a companion JSON file named using the original file name plus the .metaforge.json suffix, for example: example.mp3.metaforge.json. These custom fields are not embedded in the original media/document file. Keep the companion JSON file alongside the original file.
 
 ## Privacy
-The desktop app processes selected files locally and does not upload them to a MetaForge server. This describes the app's documented behavior; it should not be generalized into a claim that Windows, third-party libraries, or the user's operating system never perform network activity.
+The desktop app processes selected files locally and does not upload them to a MetaForge server. This describes the app's documented behavior; it should not be generalized into a claim that Windows, Linux, third-party libraries, or the operating system never perform network activity.
 
 ## Important technical limitations
 - Metadata support is format-, container-, codec-, field- and library-dependent.
 - Unsupported fields and formats are not guaranteed to work.
 - Encrypted, damaged, digitally signed or permission-restricted PDF documents may not be editable.
 - Modifying a digitally signed PDF invalidates its digital signature.
-- The project targets Windows desktop. Do not describe it as a native macOS, Linux, Android, iOS or browser application.
-- Do not invent cloud sync, collaboration, AI metadata generation, or support for arbitrary file types.
+- Do not claim macOS, Android, iOS, browser or cloud application support.
 
 ## Distribution and licensing
 - Source repository: https://github.com/muratdemir14/MetaForge
 - Releases: https://github.com/muratdemir14/MetaForge/releases
-- The repository contains a LICENSE file; consult that file for the exact license text and obligations.
-- The website and repository describe the project as MIT-licensed; verify the current LICENSE file before making legal claims.
+- Consult the repository LICENSE file for exact license text and obligations.
+- iText is subject to AGPLv3 or commercial licensing conditions; review those terms before distribution.
 
 ## Official website sections
+- Downloads: https://muratdemir14.github.io/MetaForge/tr/download
 - Features: https://muratdemir14.github.io/MetaForge/tr/features
 - Formats: https://muratdemir14.github.io/MetaForge/tr/formats
 - Privacy: https://muratdemir14.github.io/MetaForge/tr/privacy
