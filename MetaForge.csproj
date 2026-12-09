@@ -12,6 +12,7 @@
   <ItemGroup>
     <Resource Include="Assets\MetaForge-Icon.ico" />
     <Compile Remove="Setup/**/*.cs" />
+    <Compile Remove="MetaForge.Linux/**/*.cs" />
     <Page Remove="Setup/**/*.xaml" />
     <ApplicationDefinition Remove="Setup/App.xaml" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
