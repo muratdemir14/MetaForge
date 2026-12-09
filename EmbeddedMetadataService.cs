@@ -96,8 +96,8 @@ public static class EmbeddedMetadataService
                 info.Keywords = Get(values, "Keywords");
                 info.Creator = Get(values, "Creator");
 
-                // Update the fields MetaForge previously wrote while preserving
-                // unrelated XMP properties already present in the document.
+                // Update MetaForge's existing XMP fields without replacing
+                // unrelated metadata already stored in the document.
                 var metadata = pdf.GetOrCreateMetadata();
                 SetXmp(metadata, "dc:title", Get(values, "Title"));
                 SetXmp(metadata, "dc:creator", Get(values, "Author"));
@@ -119,7 +119,7 @@ public static class EmbeddedMetadataService
         }
     }
 
-    private static void SetXmp(Metadata metadata, string key, string value)
+    private static void SetXmp(XmpMetadata metadata, string key, string value)
     {
         if (string.IsNullOrWhiteSpace(value))
             metadata.Remove(key);
