@@ -8,14 +8,14 @@
 
 ## İndir
 
+[**En son sürümü GitHub Releases üzerinden indirin.**](https://github.com/muratdemir14/MetaForge/releases/latest)
+
 | Platform | Paketler | Mimariler |
 |---|---|---|
 | Windows | ZIP kurulum paketi | x64 |
 | Linux | DEB ve RPM | x64 (AMD64) ve ARM64 |
 
-[GitHub Releases](https://github.com/muratdemir14/MetaForge/releases) sayfasında Windows sürümünü bulabilirsiniz.
-
-**Linux paketleri:** [En son başarılı Linux derlemesinin GitHub Actions sayfasını açın](https://github.com/muratdemir14/MetaForge/actions/runs/48224897430). Sayfanın **Artifacts** bölümünde x64 ve ARM64 için ayrı paket arşivleri bulunur. Her mimari arşivinde DEB ve RPM paketleri yer alır. Actions yapıtları geçici olarak saklanır; kalıcı Linux indirmeleri GitHub Releases bölümüne eklendiğinde bu bölüm güncellenecektir.
+[Windows ve Linux sürümlerini GitHub Releases sayfasından](https://github.com/muratdemir14/MetaForge/releases/latest) indirebilirsiniz. Linux için x64 (AMD64) ve ARM64 mimarilerinde DEB ve RPM paketleri yayımlanır. İndirme sayfasında sisteminizin mimarisine ve dağıtımınıza uygun paketi seçin.
 
 ## Özellikler
 
