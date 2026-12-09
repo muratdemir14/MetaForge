@@ -147,3 +147,7 @@ h1 span,h2 span{background:linear-gradient(100deg,var(--user-accent),color-mix(i
 :root[data-theme="light"] .desktop-nav a:hover{background:#edf1f7}
 .appearance-toggle{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);padding:7px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 @media(max-width:600px){.header-actions{gap:6px}.appearance-toggle{padding:7px 8px;font-size:11px}}
+
+
+/* Cross-platform download cards */
+.download-section{padding-top:78px;padding-bottom:72px}.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.download-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:25px;border:1px solid var(--line);border-radius:16px;background:rgba(20,26,39,.72)}.download-card h3{margin:17px 0 10px;font-size:21px;letter-spacing:-.6px}.download-card p{flex:1;color:var(--muted);font-size:13px;line-height:1.8}.download-card .button{margin-top:10px}.download-package-note{margin:20px 0 0;color:var(--muted);font-size:12px;line-height:1.8}@media(max-width:850px){.download-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.download-grid{grid-template-columns:1fr}.download-card{padding:22px}.download-card .button{width:100%;justify-content:center}}
