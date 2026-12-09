@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <!-- Back Sidecar Card Gradient -->
+    <linearGradient id="backCardGrad" x1="136" y1="168" x2="740" y2="956" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004A91" />
+      <stop offset="100%" stop-color="#002C5E" />
+    </linearGradient>
+
+    <!-- Back Card Rim Gradient -->
+    <linearGradient id="backRimGrad" x1="136" y1="168" x2="136" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CC3FF" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#5CC3FF" stop-opacity="0.10" />
+    </linearGradient>
+
+    <!-- Main Document Body Gradient (Windows 11 Fluent Blue) -->
+    <linearGradient id="mainDocGrad" x1="196" y1="88" x2="876" y2="916" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1286E8" />
+      <stop offset="55%" stop-color="#0067C0" />
+      <stop offset="100%" stop-color="#00488E" />
+    </linearGradient>
+
+    <!-- Subtle Diagonal Sheen -->
+    <linearGradient id="sheenGrad" x1="196" y1="88" x2="650" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#78D2FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#78D2FF" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- Inner Specular Rim Highlight -->
+    <linearGradient id="mainRimGrad" x1="196" y1="88" x2="876" y2="916" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91DEFF" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#91DEFF" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#91DEFF" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Folded Corner Ear Gradient -->
+    <linearGradient id="earGrad" x1="676" y1="288" x2="816" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5E8FF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Geometric M Gradient -->
+    <linearGradient id="mGrad" x1="302" y1="396" x2="770" y2="776" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E1F2FF" />
+    </linearGradient>
+
+    <!-- Central Diamond Keystone Gradient -->
+    <linearGradient id="diamondGrad" x1="490" y1="694" x2="582" y2="786" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8CEEFF" />
+      <stop offset="100%" stop-color="#2AB8F8" />
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="backShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#080808" flood-opacity="0.28" />
+    </filter>
+
+    <filter id="docShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="-10" dy="12" stdDeviation="18" flood-color="#040404" flood-opacity="0.38" />
+    </filter>
+
+    <filter id="earShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="-8" dy="12" stdDeviation="13" flood-color="#000000" flood-opacity="0.34" />
+    </filter>
+
+    <filter id="symbolShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#000000" flood-opacity="0.28" />
+    </filter>
+
+    <!-- Clip Path for Main Document -->
+    <clipPath id="mainDocClip">
+      <path d="M 272 88 L 676 88 L 876 288 L 876 840 A 76 76 0 0 1 800 916 L 272 916 A 76 76 0 0 1 196 840 L 196 164 A 76 76 0 0 1 272 88 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Back Sidecar Metadata Card -->
+  <g filter="url(#backShadow)">
+    <rect x="136" y="168" width="604" height="788" rx="76" ry="76" fill="url(#backCardGrad)" />
+    <rect x="137.5" y="169.5" width="601" height="785" rx="74.5" ry="74.5" stroke="url(#backRimGrad)" stroke-width="3" />
+  </g>
+
+  <!-- 2. Main Document Body -->
+  <g filter="url(#docShadow)">
+    <path d="M 272 88 L 676 88 L 876 288 L 876 840 A 76 76 0 0 1 800 916 L 272 916 A 76 76 0 0 1 196 840 L 196 164 A 76 76 0 0 1 272 88 Z" fill="url(#mainDocGrad)" />
+  </g>
+
+  <!-- Document Interior Details (Clipped cleanly to main document) -->
+  <g clip-path="url(#mainDocClip)">
+    <!-- Subtle Sheen -->
+    <path d="M 272 88 L 676 88 L 876 288 L 876 840 A 76 76 0 0 1 800 916 L 272 916 A 76 76 0 0 1 196 840 L 196 164 A 76 76 0 0 1 272 88 Z" fill="url(#sheenGrad)" />
+
+    <!-- Inner Specular Rim -->
+    <path d="M 272 88 L 676 88 L 876 288 L 876 840 A 76 76 0 0 1 800 916 L 272 916 A 76 76 0 0 1 196 840 L 196 164 A 76 76 0 0 1 272 88 Z" stroke="url(#mainRimGrad)" stroke-width="4" />
+
+    <!-- 3. Folded Corner Ear & Cast Shadow -->
+    <g filter="url(#earShadow)">
+      <path d="M 676 88 L 876 288 L 708 288 A 32 32 0 0 1 676 256 Z" fill="url(#earGrad)" />
+    </g>
+  </g>
+
+  <!-- 4. Metadata Field Cues (Top-Left Data Pills) -->
+  <circle cx="322" cy="216" r="20" fill="#67DEFF" fill-opacity="0.95" />
+  <rect x="366" y="198" width="200" height="36" rx="18" fill="#DAF3FF" fill-opacity="0.90" />
+  <rect x="302" y="264" width="190" height="34" rx="17" fill="#67DEFF" fill-opacity="0.78" />
+
+  <!-- 5. Geometric "M" Forge Monogram + Central Diamond Keystone -->
+  <g filter="url(#symbolShadow)">
+    <polygon points="302,776 302,412 318,396 390,396 536,558 682,396 754,396 770,412 770,776 688,776 688,524 562,664 510,664 384,524 384,776" fill="url(#mGrad)" />
+    <polygon points="536,694 582,740 536,786 490,740" fill="url(#diamondGrad)" />
+  </g>
+</svg>
