@@ -28,7 +28,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             xfce4 dbus-x11 xdg-desktop-portal xdg-desktop-portal-gtk \
-            xdotool x11-utils xvfb ffmpeg imagemagick tesseract-ocr \
+            xdotool x11-utils xvfb ffmpeg imagemagick tesseract-ocr tesseract-ocr-eng \
             python3-pil libx11-6 libice6 libsm6 libfontconfig1 \
             libfreetype6 libxrender1 libxext6 libxfixes3 libxrandr2 \
             libxcursor1 libxi6 libxinerama1 libxkbcommon0 libgl1
