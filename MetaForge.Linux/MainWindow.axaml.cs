@@ -26,28 +26,72 @@ public partial class MainWindow : Window
 
     private async void OpenFile_Click(object? sender, RoutedEventArgs e)
     {
-        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Open a file",
-            AllowMultiple = false
-        });
-
-        var path = files.FirstOrDefault()?.TryGetLocalPath();
-        if (string.IsNullOrWhiteSpace(path))
-            return;
-
         try
         {
-            _currentPath = path;
-            FileNameText.Text = Path.GetFileName(path);
-            FormatText.Text = Path.GetExtension(path).TrimStart('.').ToUpperInvariant();
-            LoadStandardMetadata(path);
-            LoadCustomMetadata(path);
-            SaveButton.IsEnabled = _standardEditable;
-            SetStatus("File loaded.", false);
+            Console.WriteLine("FILE_PICKER_OPEN");
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Open a file",
+                AllowMultiple = false
+            });
+
+            Console.WriteLine($"FILE_PICKER_RESULT count={files.Count}");
+            var selectedFile = files.FirstOrDefault();
+            if (selectedFile is null)
+            {
+                Console.WriteLine("FILE_PICKER_CANCELLED");
+                SetStatus("No file selected.", false);
+                return;
+            }
+
+            // Portal-backed GTK selections should normally expose a local file URI.
+            // Keep the URI fallback explicit so failures are visible in CI logs.
+            var path = selectedFile.TryGetLocalPath();
+            if (string.IsNullOrWhiteSpace(path) && selectedFile.Path.IsFile)
+                path = selectedFile.Path.LocalPath;
+
+            Console.WriteLine($"FILE_PICKER_SELECTED uri={selectedFile.Path} localPath={path ?? "<null>"}");
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                SetStatus("The selected item is not an accessible local file.", true);
+                Console.Error.WriteLine($"FILE_LOAD_ERROR invalid-local-path path={path ?? "<null>"}");
+                return;
+            }
+
+            LoadSelectedFile(path);
         }
         catch (Exception ex)
         {
+            Console.Error.WriteLine($"FILE_LOAD_ERROR {ex}");
+            SetStatus($"Could not open file: {ex.Message}", true);
+        }
+    }
+
+    private void LoadSelectedFile(string path)
+    {
+        try
+        {
+            var fullPath = Path.GetFullPath(path);
+            if (!File.Exists(fullPath))
+                throw new FileNotFoundException("Selected file does not exist.", fullPath);
+
+            // Load metadata before publishing the selected-file state to the UI.
+            LoadStandardMetadata(fullPath);
+            LoadCustomMetadata(fullPath);
+            _currentPath = fullPath;
+            FileNameText.Text = Path.GetFileName(fullPath);
+            FormatText.Text = Path.GetExtension(fullPath).TrimStart('.').ToUpperInvariant();
+            SaveButton.IsEnabled = _standardEditable;
+            SetStatus("File loaded.", false);
+            Console.WriteLine($"FILE_LOAD_SUCCESS path={fullPath} size={new FileInfo(fullPath).Length} standardEditable={_standardEditable} customFields={_customEditors.Count}");
+        }
+        catch (Exception ex)
+        {
+            _currentPath = null;
+            FileNameText.Text = "No file selected";
+            FormatText.Text = "Waiting for a file";
+            SaveButton.IsEnabled = false;
+            Console.Error.WriteLine($"FILE_LOAD_ERROR path={path} exception={ex}");
             SetStatus($"Could not read metadata: {ex.Message}", true);
         }
     }
