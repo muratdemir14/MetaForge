@@ -154,28 +154,52 @@ jobs:
             FFMPEG_PID=$!
             sleep 2
 
-            # Actual screenshot is 1920x1080. The Open file button is near x=1120,y=205.
-            xdotool mousemove 1120 205 click 1
+            # Calculate the Open file button position relative to the actual app window.
+            # The window is 1200x900; the button is anchored near the upper-right corner.
+            read WIN_X WIN_Y WIN_W WIN_H < <(xdotool getwindowgeometry --shell "$WIN" | awk -F= '
+              /^X=/ { x=$2 } /^Y=/ { y=$2 } /^WIDTH=/ { w=$2 } /^HEIGHT=/ { h=$2 }
+              END { print x, y, w, h }')
+            echo "MetaForge window: x=$WIN_X y=$WIN_Y width=$WIN_W height=$WIN_H" | tee recording/window-geometry.txt
+            xdotool windowactivate --sync "$WIN"
+            xdotool mousemove --window "$WIN" "$((WIN_W - 105))" 185 click 1
             sleep 4
             import -display :99 -window root recording/00-file-picker.png || true
 
-            # GTK file chooser: Ctrl+L focuses the location field; enter the full fixture path.
+            # Confirm that a separate file chooser actually received focus before typing.
+            DIALOG_WINDOW=$(xdotool getactivewindow 2>/dev/null || true)
+            echo "File chooser window id: ${DIALOG_WINDOW:-none}" | tee recording/file-chooser.txt
+            if [[ -z "$DIALOG_WINDOW" || "$DIALOG_WINDOW" == "$WIN" ]]; then
+              echo "Open file did not open a separate chooser window."
+              tesseract recording/00-file-picker.png stdout 2>/dev/null | tee recording/00-file-picker.txt || true
+              exit 1
+            fi
+
+            # Use GTK's location entry with an absolute path; press Enter twice only if
+            # the chooser remains open after the first confirmation.
+            FIXTURE="$GITHUB_WORKSPACE/test-data/metaforge-test.jpg"
             xdotool key --clearmodifiers ctrl+l
             sleep 1
-            xdotool type --clearmodifiers --delay 25 "$PWD/test-data/metaforge-test.jpg"
+            xdotool key --clearmodifiers ctrl+a
+            xdotool type --clearmodifiers --delay 35 "$FIXTURE"
             xdotool key Return
             sleep 3
-            # Some GTK chooser versions keep the dialog open after resolving the path.
-            ACTIVE_WINDOW=$(xdotool getactivewindow 2>/dev/null || true)
-            if [[ -n "$ACTIVE_WINDOW" && "$ACTIVE_WINDOW" != "$WIN" ]]; then
+            CURRENT_WINDOW=$(xdotool getactivewindow 2>/dev/null || true)
+            if [[ "$CURRENT_WINDOW" == "$DIALOG_WINDOW" ]]; then
               xdotool key Return
+              sleep 3
             fi
-            sleep 8
+            sleep 5
+            xdotool windowactivate --sync "$WIN" || true
             import -display :99 -window root recording/01-file-selected.png || true
             tesseract recording/01-file-selected.png stdout 2>/dev/null | tee recording/01-file-selected.txt
 
-            if ! grep -Eqi "metaforge-test|File loaded" recording/01-file-selected.txt; then
-              echo "The test image was not confirmed as loaded; stopping further clicks to avoid editing the wrong controls."
+            # Fail safely if the app still reports that no file is selected.
+            if grep -Eqi "No file selected|Waiting for a file" recording/01-file-selected.txt; then
+              echo "MetaForge still reports no selected file after the chooser interaction."
+              exit 1
+            fi
+            if ! grep -Eqi "metaforge-test|Embedded metadata|Standard metadata" recording/01-file-selected.txt; then
+              echo "Could not verify the selected file from the application screen."
               exit 1
             fi
 
