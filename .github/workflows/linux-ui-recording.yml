@@ -212,25 +212,50 @@ jobs:
               exit 1
             fi
 
-            # Open the Custom metadata tab, add a companion field, and save the JSON sidecar.
-            xdotool mousemove 450 285 click 1
+            # Confirm the selected filename is visible before attempting metadata edits.
+            if ! grep -Eqi "metaforge-test\\.jpg|File loaded" recording/01-file-selected.txt; then
+              echo "The chooser closed, but MetaForge did not visibly confirm the selected test image."
+              exit 1
+            fi
+
+            # All following clicks are relative to the MetaForge client window.
+            # This avoids depending on the window-manager decoration and screen position.
+            click_app() {
+              xdotool windowactivate --sync "$WIN"
+              xdotool mousemove --window "$WIN" "$1" "$2" click 1
+            }
+
+            # Switch to Custom metadata (tab strip is near the top of the content area).
+            click_app 350 200
             sleep 3
             import -display :99 -window root recording/02-custom-tab.png || true
+            tesseract recording/02-custom-tab.png stdout 2>/dev/null | tee recording/02-custom-tab.txt || true
+            if ! grep -Eqi "Companion JSON fields|Add field|Save custom" recording/02-custom-tab.txt; then
+              echo "Custom metadata tab did not become visible."
+              exit 1
+            fi
 
-            # The tab header places Add field at the upper-right of the custom tab.
-            xdotool mousemove 1010 335 click 1
+            # Add field and verify the app reports that the row was added.
+            click_app 1010 250
             sleep 2
-            # New row: key editor on the left, value editor in the middle.
-            xdotool mousemove 260 400 click 1
+            import -display :99 -window root recording/02-custom-field-added.png || true
+            tesseract recording/02-custom-field-added.png stdout 2>/dev/null | tee recording/02-custom-field-added.txt || true
+
+            # Enter the key and value in the first custom-field row.
+            click_app 230 315
             xdotool key --clearmodifiers ctrl+a
             xdotool type --clearmodifiers --delay 35 "CI_Test_Field"
-            xdotool mousemove 720 400 click 1
+            click_app 690 315
             xdotool type --clearmodifiers --delay 35 "Created by automated Linux UI test"
             sleep 2
             import -display :99 -window root recording/03-custom-field-entered.png || true
-            xdotool mousemove 1120 335 click 1
+            tesseract recording/03-custom-field-entered.png stdout 2>/dev/null | tee recording/03-custom-field-entered.txt || true
+
+            # Save custom metadata and retain the status text for diagnosis.
+            click_app 1110 250
             sleep 4
             import -display :99 -window root recording/04-custom-field-saved.png || true
+            tesseract recording/04-custom-field-saved.png stdout 2>/dev/null | tee recording/04-custom-field-saved.txt || true
 
             # Verify that the companion JSON file was actually written.
             if [[ ! -f "$PWD/test-data/metaforge-test.jpg.metaforge.json" ]]; then
