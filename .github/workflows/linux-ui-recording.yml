@@ -83,7 +83,7 @@ jobs:
           for i in {1..30}; do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 1; done
           xdpyinfo -display :99 >/dev/null
 
-          dbus-run-session -- bash -euo pipefail -c '
+          dbus-run-session -- bash -euo pipefail <<'SESSION'
             export DISPLAY=:99 XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_TYPE=x11
             xfce4-session > recording/xfce.log 2>&1 &
             DESKTOP_PID=$!
@@ -257,7 +257,7 @@ jobs:
           PY
             wait "$FFMPEG_PID" || true
             echo "Interactive UI test completed with real file-load and sidecar assertions."
-          '
+          SESSION
           test -s recording/metaforge-linux-interactive.mp4
 
       - name: Collect generated test outputs
