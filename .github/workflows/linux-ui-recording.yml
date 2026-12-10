@@ -125,13 +125,23 @@ jobs:
           import csv, subprocess, sys
           image, needle = sys.argv[1], sys.argv[2].casefold()
           rows = subprocess.check_output(["tesseract", image, "stdout", "tsv"], text=True, stderr=subprocess.DEVNULL).splitlines()
-          matches = []
+          groups = {}
           for row in csv.DictReader(rows, delimiter="\t"):
-              text = (row.get("text") or "").strip()
-              if needle in text.casefold() and int(row.get("conf", "-1")) >= 25:
-                  x, y = int(row["left"]), int(row["top"])
-                  w, h = int(row["width"]), int(row["height"])
-                  matches.append((x+w//2, y+h//2, text))
+              word = (row.get("text") or "").strip()
+              if not word or int(row.get("conf", "-1")) < 25:
+                  continue
+              key = (row["block_num"], row["par_num"], row["line_num"])
+              groups.setdefault(key, []).append(row)
+          matches = []
+          for words in groups.values():
+              line = " ".join(item["text"] for item in words)
+              if needle not in line.casefold():
+                  continue
+              x1 = min(int(item["left"]) for item in words)
+              y1 = min(int(item["top"]) for item in words)
+              x2 = max(int(item["left"])+int(item["width"]) for item in words)
+              y2 = max(int(item["top"])+int(item["height"]) for item in words)
+              matches.append((x1+(x2-x1)//2, y1+(y2-y1)//2, line))
           if not matches:
               raise SystemExit(f"Visible UI text not found: {needle}")
           print(matches[0][0], matches[0][1])
@@ -211,10 +221,18 @@ jobs:
             TITLE_COORDS=$(python3 - recording/10-standard-metadata.png <<'PY'
           import csv, subprocess, sys
           rows=subprocess.check_output(["tesseract",sys.argv[1],"stdout","tsv"],text=True,stderr=subprocess.DEVNULL).splitlines()
+          groups={}
           for r in csv.DictReader(rows,delimiter="\t"):
-              if (r.get("text") or "").strip().casefold()=="title" and int(r.get("conf","-1"))>=25:
-                  print(int(r["left"])+int(r["width"])//2, int(r["top"])+int(r["height"])+28); break
-          else: raise SystemExit("Title label not found in standard metadata tab")
+              word=(r.get("text") or "").strip()
+              if word and int(r.get("conf","-1"))>=25:
+                  groups.setdefault((r["block_num"],r["par_num"],r["line_num"]),[]).append(r)
+          for words in groups.values():
+              line=" ".join(x["text"] for x in words)
+              if "title / description" in line.casefold():
+                  x=min(int(v["left"]) for v in words)
+                  y=max(int(v["top"])+int(v["height"]) for v in words)
+                  print(x+80, y+28); break
+          else: raise SystemExit("Title / Description label not found in standard metadata tab")
           PY
             )
             read -r tx ty <<< "$TITLE_COORDS"
@@ -225,7 +243,16 @@ jobs:
             click_text "Save standard metadata" recording/11-standard-title-edited.png
             sleep 3
             capture recording/12-standard-metadata-saved.png
-            grep -q "Standard metadata saved" recording/metaforge.log || true
+            grep -Fq "APP_STATUS INFO: Standard metadata saved." recording/metaforge.log || { echo "Standard metadata save was not confirmed by the application"; cat recording/metaforge.log; exit 1; }
+            python3 - test-data/metaforge-test.jpg <<'PY'
+          from PIL import Image
+          import sys
+          with Image.open(sys.argv[1]) as image:
+              actual=image.getexif().get(270, "")
+          expected="MetaForge Linux UI test - updated title"
+          assert actual == expected, f"EXIF ImageDescription mismatch: {actual!r}"
+          print(f"EXIF_SAVE_VERIFIED ImageDescription={actual}")
+          PY
             wait "$FFMPEG_PID" || true
             echo "Interactive UI test completed with real file-load and sidecar assertions."
           '
