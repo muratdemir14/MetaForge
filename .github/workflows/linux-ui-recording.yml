@@ -174,7 +174,7 @@ jobs:
               exit 1
             fi
 
-            # Use GTK's location entry with an absolute path; press Enter twice only if
+            # Use the GTK location entry with an absolute path; press Enter twice only if
             # the chooser remains open after the first confirmation.
             FIXTURE="$GITHUB_WORKSPACE/test-data/metaforge-test.jpg"
             xdotool key --clearmodifiers ctrl+l
