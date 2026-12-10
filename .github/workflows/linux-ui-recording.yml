@@ -1,0 +1,135 @@
+name: MetaForge Linux UI Recording
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record-ui:
+    name: Run MetaForge Linux UI and record desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install virtual display and recording dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xvfb \
+            x11-utils \
+            x11-xserver-utils \
+            ffmpeg \
+            imagemagick \
+            libx11-6 \
+            libice6 \
+            libsm6 \
+            libfontconfig1 \
+            libfreetype6 \
+            libxrender1 \
+            libxext6 \
+            libxfixes3 \
+            libxrandr2 \
+            libxcursor1 \
+            libxi6 \
+            libxinerama1 \
+            libxkbcommon0 \
+            libgl1
+
+      - name: Restore and publish Linux application
+        run: |
+          dotnet restore MetaForge.Linux/MetaForge.Linux.csproj
+          dotnet publish MetaForge.Linux/MetaForge.Linux.csproj \
+            --configuration Release \
+            --runtime linux-x64 \
+            --self-contained true \
+            --output "$PWD/publish" \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:PublishTrimmed=false \
+            -p:DebugType=None \
+            -p:DebugSymbols=false
+          chmod +x publish/MetaForge.Linux
+
+      - name: Start virtual Linux desktop and record MetaForge
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p recording
+
+          export DISPLAY=:99
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export DOTNET_CLI_TELEMETRY_OPTOUT=1
+
+          Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset \
+            > recording/xvfb.log 2>&1 &
+          XVFB_PID=$!
+
+          cleanup() {
+            if [[ -n "${APP_PID:-}" ]]; then
+              kill "$APP_PID" 2>/dev/null || true
+            fi
+            if [[ -n "${FFMPEG_PID:-}" ]]; then
+              kill -INT "$FFMPEG_PID" 2>/dev/null || true
+              wait "$FFMPEG_PID" 2>/dev/null || true
+            fi
+            kill "$XVFB_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          for i in {1..30}; do
+            if xdpyinfo -display :99 >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          xdpyinfo -display :99 >/dev/null
+
+          xsetroot -solid '#20242b'
+
+          ffmpeg -y -f x11grab -video_size 1920x1080 -framerate 15 \
+            -i :99.0 -t 55 -c:v libx264 -preset ultrafast -pix_fmt yuv420p \
+            recording/metaforge-linux-ui.mp4 \
+            > recording/ffmpeg.log 2>&1 &
+          FFMPEG_PID=$!
+
+          sleep 2
+          ./publish/MetaForge.Linux > recording/metaforge.log 2>&1 &
+          APP_PID=$!
+
+          sleep 12
+          import -display :99 -window root recording/metaforge-linux-ui.png || true
+
+          # Keep the desktop visible long enough to produce a useful recording.
+          for i in {1..40}; do
+            if ! kill -0 "$APP_PID" 2>/dev/null; then
+              echo "MetaForge exited before the recording finished."
+              break
+            fi
+            sleep 1
+          done
+
+          wait "$FFMPEG_PID" || true
+          FFMPEG_PID=""
+          if [[ ! -s recording/metaforge-linux-ui.mp4 ]]; then
+            echo "The screen recording was not created."
+            exit 1
+          fi
+
+      - name: Upload UI recording, screenshot, and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetaForge-Linux-UI-Recording
+          path: recording/
+          if-no-files-found: warn
+          retention-days: 14
