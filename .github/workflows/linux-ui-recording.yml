@@ -156,12 +156,12 @@ jobs:
 
             # Calculate the Open file button position relative to the actual app window.
             # The window is 1200x900; the button is anchored near the upper-right corner.
-            read WIN_X WIN_Y WIN_W WIN_H < <(xdotool getwindowgeometry --shell "$WIN" | awk -F= '
-              /^X=/ { x=$2 } /^Y=/ { y=$2 } /^WIDTH=/ { w=$2 } /^HEIGHT=/ { h=$2 }
-              END { print x, y, w, h }')
-            echo "MetaForge window: x=$WIN_X y=$WIN_Y width=$WIN_W height=$WIN_H" | tee recording/window-geometry.txt
+            # xdotool emits shell assignments; eval avoids nested awk/single-quote parsing.
+            eval "$(xdotool getwindowgeometry --shell "$WIN")"
+            echo "MetaForge window: x=$X y=$Y width=$WIDTH height=$HEIGHT" | tee recording/window-geometry.txt
             xdotool windowactivate --sync "$WIN"
-            xdotool mousemove --window "$WIN" "$((WIN_W - 105))" 185 click 1
+            # Open file is in the top-right file card; click relative to the client window.
+            xdotool mousemove --window "$WIN" "$((WIDTH - 140))" 153 click 1
             sleep 4
             import -display :99 -window root recording/00-file-picker.png || true
 
@@ -241,7 +241,7 @@ jobs:
             xdotool key --clearmodifiers ctrl+a
             xdotool type --clearmodifiers --delay 30 "MetaForge Linux UI test - updated title"
             sleep 2
-            xdotool mousemove 1080 905 click 1
+            xdotool mousemove 930 785 click 1
             sleep 5
             import -display :99 -window root recording/06-standard-metadata-save.png || true
             tesseract recording/06-standard-metadata-save.png stdout 2>/dev/null > recording/06-standard-metadata-save.txt
