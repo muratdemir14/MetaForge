@@ -316,5 +316,6 @@ public partial class MainWindow : Window
         StatusText.Text = message;
         StatusText.Foreground = new SolidColorBrush(
             Color.Parse(isError ? "#FF9A9A" : "#9AA8C2"));
+        Console.WriteLine($"APP_STATUS {(isError ? "ERROR" : "INFO")}: {message}");
     }
 }
