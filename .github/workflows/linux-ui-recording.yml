@@ -201,7 +201,7 @@ jobs:
             import -display :99 -window root recording/01-file-selected.png || true
             tesseract recording/01-file-selected.png stdout 2>/dev/null | tee recording/01-file-selected.txt || true
 
-            # The app's empty-state labels are reliable negative signals. Do not
+            # The application empty-state labels are reliable negative signals. Do not
             # require a particular positive OCR phrase, which varies by font/theme.
             if grep -Eqi "No file selected|Waiting for a file" recording/01-file-selected.txt; then
               echo "MetaForge still reports no selected file after the chooser interaction."
