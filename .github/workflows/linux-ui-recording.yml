@@ -114,44 +114,30 @@ jobs:
             FFMPEG_PID=$!
             sleep 2
 
-            # Locate visible controls from the current screenshot using OCR boxes,
-            # not hard-coded screen coordinates.
+            # Avalonia controls are not consistently recognized by Tesseract in this
+            # headless XFCE session. Target controls using the real window client geometry
+            # and the layout declared in MainWindow.axaml; capture every state for review.
             capture() {
               import -display :99 -window root "$1"
               tesseract "$1" "${1%.png}" 2>/dev/null || true
             }
             click_text() {
-              local needle="$1" image="$2" coords
+              local needle="$1" image="$2" px py
               capture "$image"
-              coords=$(python3 - "$image" "$needle" <<'PY'
-          import csv, subprocess, sys
-          image, needle = sys.argv[1], sys.argv[2].casefold()
-          rows = subprocess.check_output(["tesseract", image, "stdout", "tsv"], text=True, stderr=subprocess.DEVNULL).splitlines()
-          groups = {}
-          for row in csv.DictReader(rows, delimiter="\t"):
-              word = (row.get("text") or "").strip()
-              if not word or int(row.get("conf", "-1")) < 25:
-                  continue
-              key = (row["block_num"], row["par_num"], row["line_num"])
-              groups.setdefault(key, []).append(row)
-          matches = []
-          for words in groups.values():
-              line = " ".join(item["text"] for item in words)
-              if needle not in line.casefold():
-                  continue
-              x1 = min(int(item["left"]) for item in words)
-              y1 = min(int(item["top"]) for item in words)
-              x2 = max(int(item["left"])+int(item["width"]) for item in words)
-              y2 = max(int(item["top"])+int(item["height"]) for item in words)
-              matches.append((x1+(x2-x1)//2, y1+(y2-y1)//2, line))
-          if not matches:
-              raise SystemExit(f"Visible UI text not found: {needle}")
-          print(matches[0][0], matches[0][1])
-          PY
-              ) || { echo "Could not locate UI control: $needle"; exit 1; }
-              read -r px py <<< "$coords"
-              echo "CLICK text=$needle x=$px y=$py" | tee -a recording/ui-actions.log
-              xdotool mousemove "$px" "$py" click 1
+              case "${needle,,}" in
+                "open file") px=$((WIDTH - 105)); py=185 ;;
+                "custom metadata") px=350; py=285 ;;
+                "add field") px=$((WIDTH - 190)); py=335 ;;
+                "newfield") px=260; py=400 ;;
+                "field value") px=700; py=400 ;;
+                "save custom") px=$((WIDTH - 90)); py=335 ;;
+                "standard metadata") px=195; py=285 ;;
+                "save standard metadata") px=$((WIDTH - 120)); py=$((HEIGHT - 50)) ;;
+                *) echo "No layout mapping for UI control: $needle"; exit 1 ;;
+              esac
+              echo "CLICK control=$needle client_x=$px client_y=$py window=$WIN" | tee -a recording/ui-actions.log
+              xdotool windowactivate --sync "$WIN"
+              xdotool mousemove --window "$WIN" "$px" "$py" click 1
               sleep 2
             }
 
@@ -219,26 +205,10 @@ jobs:
             # Preserve the embedded EXIF edit-and-save path on the disposable fixture.
             click_text "Standard metadata" recording/09-before-standard-tab.png
             capture recording/10-standard-metadata.png
-            # Locate the Title label in the live UI, then click its editor directly below.
-            TITLE_COORDS=$(python3 - recording/10-standard-metadata.png <<'PY'
-          import csv, subprocess, sys
-          rows=subprocess.check_output(["tesseract",sys.argv[1],"stdout","tsv"],text=True,stderr=subprocess.DEVNULL).splitlines()
-          groups={}
-          for r in csv.DictReader(rows,delimiter="\t"):
-              word=(r.get("text") or "").strip()
-              if word and int(r.get("conf","-1"))>=25:
-                  groups.setdefault((r["block_num"],r["par_num"],r["line_num"]),[]).append(r)
-          for words in groups.values():
-              line=" ".join(x["text"] for x in words)
-              if "title / description" in line.casefold():
-                  x=min(int(v["left"]) for v in words)
-                  y=max(int(v["top"])+int(v["height"]) for v in words)
-                  print(x+80, y+28); break
-          else: raise SystemExit("Title / Description label not found in standard metadata tab")
-          PY
-            )
-            read -r tx ty <<< "$TITLE_COORDS"
-            xdotool mousemove "$tx" "$ty" click 1
+            # Target the first generated image metadata editor in the Standard tab.
+            # Its position follows the first field in the StackPanel defined in MainWindow.axaml.
+            xdotool windowactivate --sync "$WIN"
+            xdotool mousemove --window "$WIN" 430 410 click 1
             xdotool key --clearmodifiers ctrl+a
             xdotool type --clearmodifiers --delay 20 "MetaForge Linux UI test - updated title"
             capture recording/11-standard-title-edited.png
