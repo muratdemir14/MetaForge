@@ -164,8 +164,12 @@ jobs:
             sleep 1
             xdotool type --clearmodifiers --delay 25 "$PWD/test-data/metaforge-test.jpg"
             xdotool key Return
-            sleep 2
-            xdotool key Return || true
+            sleep 3
+            # Some GTK chooser versions keep the dialog open after resolving the path.
+            ACTIVE_WINDOW=$(xdotool getactivewindow 2>/dev/null || true)
+            if [[ -n "$ACTIVE_WINDOW" && "$ACTIVE_WINDOW" != "$WIN" ]]; then
+              xdotool key Return
+            fi
             sleep 8
             import -display :99 -window root recording/01-file-selected.png || true
             tesseract recording/01-file-selected.png stdout 2>/dev/null | tee recording/01-file-selected.txt
