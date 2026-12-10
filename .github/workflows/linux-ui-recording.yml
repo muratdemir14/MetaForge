@@ -125,7 +125,7 @@ jobs:
               local needle="$1" image="$2" px py
               capture "$image"
               case "${needle,,}" in
-                "open file") px=$((WIDTH - 105)); py=185 ;;
+                "open file") px=$((WIDTH - 140)); py=153 ;;
                 "custom metadata") px=350; py=285 ;;
                 "add field") px=$((WIDTH - 190)); py=335 ;;
                 "newfield") px=260; py=400 ;;
