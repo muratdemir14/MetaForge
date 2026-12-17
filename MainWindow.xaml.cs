@@ -54,6 +54,12 @@ public partial class MainWindow : Window
             ((ComboBoxItem)ThemeSelector.Items[1]).Content = L("settings.light");
             ((ComboBoxItem)ThemeSelector.Items[2]).Content = L("settings.dark");
         }
+        if (ThemeSelector.Items.Count >= 3)
+        {
+            ((ComboBoxItem)ThemeSelector.Items[0]).Content = L("settings.system");
+            ((ComboBoxItem)ThemeSelector.Items[1]).Content = L("settings.light");
+            ((ComboBoxItem)ThemeSelector.Items[2]).Content = L("settings.dark");
+        }
         if (StandardGrid.Columns.Count >= 2) { StandardGrid.Columns[0].Header = L("grid.field"); StandardGrid.Columns[1].Header = L("grid.value"); }
         if (CustomGrid.Columns.Count >= 2) { CustomGrid.Columns[0].Header = L("grid.key"); CustomGrid.Columns[1].Header = L("grid.value"); }
         PageHeading.Text = L(MainTabs.SelectedIndex switch { 1 => "page.batch", 2 => "page.templates", 3 => "page.history", 4 => "page.analysis", 5 => "page.settings", _ => "page.editor" });
@@ -407,7 +413,7 @@ public partial class MainWindow : Window
             var item = FileAnalysisService.Inspect(CurrentFile.Path);
             AnalysisName.Text = Path.GetFileName(item.Path); AnalysisPath.Text = item.Path; AnalysisType.Text = item.Type;
             AnalysisSize.Text = FormatSize(item.Size); AnalysisCreated.Text = item.Created.ToString("g"); AnalysisModified.Text = item.Modified.ToString("g");
-            AnalysisMetadata.Text = $"{_standard.Count + item.CustomFieldCount} ({_standard.Count} embedded / {item.CustomFieldCount} custom); {item.BackupCount} recovery copies";
+            AnalysisMetadata.Text = string.Format(L("analysis.metadataformat"), _standard.Count + item.CustomFieldCount, _standard.Count, item.CustomFieldCount, item.BackupCount);
             AnalysisHash.Text = L("analysis.hashnone");
         }
         catch (Exception ex) { ShowError(L("dialog.analysisfail"), ex); }
