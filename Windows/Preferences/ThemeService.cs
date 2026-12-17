@@ -1,6 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
-using Microsoft.Win32;
+using Microsoft.Win32;\nusing System.Runtime.CompilerServices;
 
 namespace MetaForge.Windows.Preferences;
 

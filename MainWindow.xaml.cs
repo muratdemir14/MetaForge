@@ -5,7 +5,6 @@ using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
-using TagLib;
 using MetaForge.Windows.Native;
 using MetaForge.Windows.Localization;
 using MetaForge.Windows.Preferences;
@@ -49,6 +48,8 @@ public partial class MainWindow : Window
     private void ApplyPreferences()
     {
         LocalizationService.Apply(this, _settings.Language);
+        if (StandardGrid.Columns.Count >= 2) { StandardGrid.Columns[0].Header = L("grid.field"); StandardGrid.Columns[1].Header = L("grid.value"); }
+        if (CustomGrid.Columns.Count >= 2) { CustomGrid.Columns[0].Header = L("grid.key"); CustomGrid.Columns[1].Header = L("grid.value"); }
         PageHeading.Text = L(MainTabs.SelectedIndex switch { 1 => "page.batch", 2 => "page.templates", 3 => "page.history", 4 => "page.analysis", 5 => "page.settings", _ => "page.editor" });
         ThemeService.Apply(this, _settings.Theme, _settings.HighContrast, _settings.LargeText);
         if (BatchCountText is not null) BatchCountText.Text = string.Format(_settings.Language == "tr" ? "{0} dosya geçerli listede" : "{0} files in the current list", _files.Count);
@@ -80,7 +81,7 @@ public partial class MainWindow : Window
         SavePreferences();
     }
 
-    private void ShowEditor_Click(object sender, RoutedEventArgs e) => SelectTab(0);
+    private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)\n    {\n        if (e.Source == MainTabs) UpdatePageHeading();\n    }\n\n    private void ShowEditor_Click(object sender, RoutedEventArgs e) => SelectTab(0);
     private void ShowBatch_Click(object sender, RoutedEventArgs e) => SelectTab(1);
     private void ShowTemplates_Click(object sender, RoutedEventArgs e) => SelectTab(2);
     private void ShowHistory_Click(object sender, RoutedEventArgs e) => SelectTab(3);

@@ -82,7 +82,7 @@
      </Border>
     </Grid>
    </Border>
-   <TabControl x:Name="MainTabs" Grid.Row="1" Margin="24,18" Background="Transparent" BorderThickness="0">
+   <TabControl x:Name="MainTabs" Grid.Row="1" Margin="24,18" Background="Transparent" BorderThickness="0" SelectionChanged="MainTabs_SelectionChanged">
     <TabItem Tag="tab.editor" Header="Metadata editor">
      <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="10,16,10,25" MaxWidth="1150" HorizontalAlignment="Left">
@@ -116,8 +116,8 @@
          <TextBlock Tag="metadata.help" Text="Fields depend on the selected file format. Unsupported formats remain read-only." Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
          <DataGrid x:Name="StandardGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="220" IsReadOnly="False">
           <DataGrid.Columns>
-           <DataGridTextColumn Tag="grid.field" Header="Field" Binding="{Binding Name}" IsReadOnly="True" Width="210"/>
-           <DataGridTextColumn Tag="grid.value" Header="Value" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+           <DataGridTextColumn Header="Field" Binding="{Binding Name}" IsReadOnly="True" Width="210"/>
+           <DataGridTextColumn Header="Value" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
           </DataGrid.Columns>
          </DataGrid>
          <Button Tag="metadata.save" Content="Save embedded metadata" Background="{DynamicResource AccentBrush}" Foreground="White" HorizontalAlignment="Left" Margin="0,12,0,0" Click="SaveStandard_Click"/>
@@ -129,7 +129,7 @@
          <TextBlock Tag="metadata.customhelp" Text="Custom fields are stored in a .metaforge.json companion file." Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,5,0,12"/>
          <DataGrid x:Name="CustomGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" Height="190">
           <DataGrid.Columns>
-           <DataGridTextColumn Tag="grid.key" Header="Key" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
+           <DataGridTextColumn Header="Key" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
            <DataGridTextColumn Tag="grid.value" Header="Value" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
           </DataGrid.Columns>
          </DataGrid>
