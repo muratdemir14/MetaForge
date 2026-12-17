@@ -62,19 +62,52 @@ public static class MetadataHistoryService
 
     public static void Restore(HistoryEntry entry)
     {
-        if (!File.Exists(entry.SnapshotPath)) throw new FileNotFoundException("The selected snapshot is no longer available.");
-        var current = entry.OriginalPath + ".metaforge-restore-current-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
-        File.Copy(entry.OriginalPath, current, false);
-        var temp = entry.OriginalPath + ".metaforge-restore.tmp";
-        File.Copy(entry.SnapshotPath, temp, true);
-        File.Move(temp, entry.OriginalPath, true);
+        if (string.IsNullOrWhiteSpace(entry.OriginalPath))
+            throw new InvalidOperationException("The recovery entry does not contain an original file path.");
+        if (!File.Exists(entry.SnapshotPath))
+            throw new FileNotFoundException("The selected snapshot is no longer available.", entry.SnapshotPath);
+
+        var directory = Path.GetDirectoryName(Path.GetFullPath(entry.OriginalPath))
+            ?? throw new InvalidOperationException("The original file folder could not be resolved.");
+        Directory.CreateDirectory(directory);
+
+        var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
+        var currentCopy = entry.OriginalPath + ".metaforge-restore-current-" + stamp;
+        var fileTemp = entry.OriginalPath + ".restore-" + Guid.NewGuid().ToString("N") + ".tmp";
         var sidecar = Sidecar(entry.OriginalPath);
-        if (entry.SidecarSnapshotPath is not null && File.Exists(entry.SidecarSnapshotPath))
+        var sidecarTemp = sidecar + ".restore-" + Guid.NewGuid().ToString("N") + ".tmp";
+        var hadOriginal = File.Exists(entry.OriginalPath);
+        var hadSidecar = File.Exists(sidecar);
+
+        try
         {
-            var sidecarTemp = sidecar + ".restore.tmp";
-            File.Copy(entry.SidecarSnapshotPath, sidecarTemp, true);
-            File.Move(sidecarTemp, sidecar, true);
+            if (hadOriginal) File.Copy(entry.OriginalPath, currentCopy, false);
+            File.Copy(entry.SnapshotPath, fileTemp, false);
+
+            var hasSidecarSnapshot = entry.SidecarSnapshotPath is not null && File.Exists(entry.SidecarSnapshotPath);
+            if (hasSidecarSnapshot) File.Copy(entry.SidecarSnapshotPath!, sidecarTemp, false);
+
+            File.Move(fileTemp, entry.OriginalPath, true);
+            if (hasSidecarSnapshot)
+                File.Move(sidecarTemp, sidecar, true);
+            else if (File.Exists(sidecar))
+                File.Delete(sidecar);
         }
-        else if (File.Exists(sidecar)) File.Delete(sidecar);
+        catch
+        {
+            if (hadOriginal && File.Exists(currentCopy))
+            {
+                var rollback = entry.OriginalPath + ".rollback-" + Guid.NewGuid().ToString("N") + ".tmp";
+                File.Copy(currentCopy, rollback, true);
+                File.Move(rollback, entry.OriginalPath, true);
+            }
+            if (!hadSidecar && File.Exists(sidecar)) File.Delete(sidecar);
+            throw;
+        }
+        finally
+        {
+            if (File.Exists(fileTemp)) File.Delete(fileTemp);
+            if (File.Exists(sidecarTemp)) File.Delete(sidecarTemp);
+        }
     }
 }

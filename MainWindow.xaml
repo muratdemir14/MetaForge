@@ -160,6 +160,9 @@
          <TextBox x:Name="BatchKey" Margin="0,7,0,14"/>
          <TextBlock Tag="batch.value" Text="Field value" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
          <TextBox x:Name="BatchValue" Margin="0,7,0,14"/>
+         <TextBlock Tag="batch.multiline" Text="Multiple fields (one per line: key=value)" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+         <TextBlock Tag="batch.multilinehelp" Text="Enter several custom metadata fields at once. Existing fields not listed here are preserved." Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,4,0,7"/>
+         <TextBox x:Name="BatchFieldsText" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="118" Margin="0,0,0,14" ToolTip="Example: Author=Alex&#10;Project=MetaForge"/>
          <TextBlock x:Name="BatchCountText" Tag="batch.count" Text="0 files in the current list" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,12"/>
          <WrapPanel>
           <Button x:Name="BatchApplyButton" Tag="batch.apply" Content="Apply to loaded files" Background="{DynamicResource AccentBrush}" Foreground="White" Click="BatchApply_Click" Margin="0,0,8,0"/>

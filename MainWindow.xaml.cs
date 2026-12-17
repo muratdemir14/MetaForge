@@ -251,32 +251,66 @@ public partial class MainWindow : Window
     private async void BatchApply_Click(object sender, RoutedEventArgs e)
     {
         if (_files.Count == 0) { MessageBox.Show(L("files.select")); return; }
-        if (string.IsNullOrWhiteSpace(BatchKey.Text)) { MessageBox.Show(L("batch.key")); return; }
+        if (_batchCancellation is not null) return;
+        Dictionary<string, string> fields;
+        try { fields = ParseBatchFields(); }
+        catch (Exception ex) { ShowError(L("batch.invalidline"), ex); return; }
+        if (fields.Count == 0) { MessageBox.Show(L("batch.key")); return; }
+
         _batchCancellation = new CancellationTokenSource();
         BatchApplyButton.IsEnabled = false; BatchCancelButton.IsEnabled = true; BatchProgress.Value = 0;
-        BatchStatusText.Text = "Working…";
+        BatchStatusText.Text = L("batch.working");
         var progress = new Progress<BatchProgress>(p =>
         {
             BatchProgress.Value = p.Total == 0 ? 0 : p.Completed * 100d / p.Total;
-            BatchStatusText.Text = $"{p.Completed}/{p.Total} · {p.Failed} failed";
+            BatchStatusText.Text = string.Format(L("batch.progress"), p.Completed, p.Total, p.Failed);
         });
         try
         {
             var paths = _files.Select(x => x.Path).ToArray();
-            var result = await BatchOperationService.ApplyFieldAsync(paths, BatchKey.Text.Trim(), BatchValue.Text, progress, _batchCancellation.Token);
-            BatchStatusText.Text = $"Completed: {result.Completed}; failed: {result.Failed}";
+            var result = await BatchOperationService.ApplyFieldsAsync(paths, fields, progress, _batchCancellation.Token);
+            BatchStatusText.Text = string.Format(L("batch.completed"), result.Completed, result.Failed);
             if (CurrentFile is not null) { LoadSelectedFile(); RefreshHistory(); RefreshAnalysis(); }
         }
-        catch (OperationCanceledException) { BatchStatusText.Text = "Cancelled. Completed files were kept; remaining files were not changed."; }
+        catch (OperationCanceledException) { BatchStatusText.Text = L("batch.cancelled"); }
         finally { _batchCancellation.Dispose(); _batchCancellation = null; BatchApplyButton.IsEnabled = true; BatchCancelButton.IsEnabled = false; }
     }
+    private Dictionary<string, string> ParseBatchFields()
+    {
+        var fields = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (!string.IsNullOrWhiteSpace(BatchFieldsText.Text))
+        {
+            var lineNumber = 0;
+            foreach (var rawLine in BatchFieldsText.Text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
+            {
+                lineNumber++;
+                var line = rawLine.Trim();
+                if (line.Length == 0 || line.StartsWith("#", StringComparison.Ordinal)) continue;
+                var separator = line.IndexOf('=');
+                if (separator <= 0)
+                    throw new FormatException(string.Format(L("batch.invalidline"), lineNumber));
+                var key = line[..separator].Trim();
+                var value = line[(separator + 1)..].Trim();
+                if (key.Length == 0)
+                    throw new FormatException(string.Format(L("batch.invalidline"), lineNumber));
+                fields[key] = value;
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(BatchKey.Text))
+        {
+            fields[BatchKey.Text.Trim()] = BatchValue.Text ?? "";
+        }
+        return fields;
+    }
+
     private void BatchCancel_Click(object sender, RoutedEventArgs e) => _batchCancellation?.Cancel();
 
     private void RefreshTemplates()
     {
         var selectedName = (TemplatesList.SelectedItem as MetadataTemplate)?.Name;
-        TemplatesList.ItemsSource = MetadataTemplateService.LoadAll();
-        if (selectedName is not null) TemplatesList.SelectedItem = MetadataTemplateService.LoadAll().FirstOrDefault(x => x.Name == selectedName);
+        var templates = MetadataTemplateService.LoadAll();
+        TemplatesList.ItemsSource = templates;
+        if (selectedName is not null) TemplatesList.SelectedItem = templates.FirstOrDefault(x => x.Name == selectedName);
         if (TemplatesList.Items.Count > 0 && TemplatesList.SelectedIndex < 0) TemplatesList.SelectedIndex = 0;
     }
     private void SaveTemplate_Click(object sender, RoutedEventArgs e)
@@ -310,17 +344,18 @@ public partial class MainWindow : Window
     private async void ApplyTemplateBatch_Click(object sender, RoutedEventArgs e)
     {
         if (_files.Count == 0 || SelectedTemplate() is not { } template) { MessageBox.Show(L("files.select")); return; }
+        if (_batchCancellation is not null) return;
         _batchCancellation = new CancellationTokenSource();
         BatchApplyButton.IsEnabled = false; BatchCancelButton.IsEnabled = true;
-        SelectTab(1); BatchStatusText.Text = "Applying template…"; BatchProgress.Value = 0;
-        var progress = new Progress<BatchProgress>(p => { BatchProgress.Value = p.Total == 0 ? 0 : p.Completed * 100d / p.Total; BatchStatusText.Text = $"{p.Completed}/{p.Total} · {p.Failed} failed"; });
+        SelectTab(1); BatchStatusText.Text = L("batch.working"); BatchProgress.Value = 0;
+        var progress = new Progress<BatchProgress>(p => { BatchProgress.Value = p.Total == 0 ? 0 : p.Completed * 100d / p.Total; BatchStatusText.Text = string.Format(L("batch.progress"), p.Completed, p.Total, p.Failed); });
         try
         {
             var result = await BatchOperationService.ApplyTemplateAsync(_files.Select(x => x.Path).ToArray(), template, progress, _batchCancellation.Token);
-            BatchStatusText.Text = $"Completed: {result.Completed}; failed: {result.Failed}";
+            BatchStatusText.Text = string.Format(L("batch.completed"), result.Completed, result.Failed);
             if (CurrentFile is not null) { LoadSelectedFile(); RefreshHistory(); RefreshAnalysis(); }
         }
-        catch (OperationCanceledException) { BatchStatusText.Text = "Cancelled. Completed files were kept."; }
+        catch (OperationCanceledException) { BatchStatusText.Text = L("batch.cancelled"); }
         finally { _batchCancellation.Dispose(); _batchCancellation = null; BatchApplyButton.IsEnabled = true; BatchCancelButton.IsEnabled = false; }
     }
     private void DeleteTemplate_Click(object sender, RoutedEventArgs e)
