@@ -2,13 +2,13 @@ using System;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 
 namespace MetaForge.Windows.Native;
 
 /// <summary>
-/// Applies the native Windows 11 Mica system backdrop when the OS supports it.
-/// Windows 10 and unsupported Windows 11 builds intentionally retain the app's
-/// regular theme instead of relying on undocumented blur behavior.
+/// Uses the documented DWM system backdrop on supported Windows 11 builds.
+/// Windows 10 and unsupported systems retain the normal themed surface.
 /// </summary>
 public static class WindowBackdrop
 {
@@ -19,55 +19,53 @@ public static class WindowBackdrop
     private const int DwmSystemBackdropMainWindow = 2;
     private const int DwmWindowCornerRound = 2;
 
-    public static void Apply(Window window)
+    public static void Apply(Window window, Func<bool> isDarkMode, Func<bool> highContrast)
     {
         ArgumentNullException.ThrowIfNull(window);
-        window.SourceInitialized += (_, _) => ApplyToHandle(new WindowInteropHelper(window).Handle);
+        window.SourceInitialized += (_, _) => UpdateTheme(window, isDarkMode(), highContrast());
     }
 
-    private static void ApplyToHandle(IntPtr hwnd)
+    public static void UpdateTheme(Window window, bool dark, bool highContrast)
     {
-        if (hwnd == IntPtr.Zero || !OperatingSystem.IsWindows())
-            return;
+        if (!OperatingSystem.IsWindows()) return;
+        var hwnd = new WindowInteropHelper(window).Handle;
+        if (hwnd == IntPtr.Zero) return;
 
         var version = new OsVersionInfo { Size = Marshal.SizeOf<OsVersionInfo>() };
-        if (RtlGetVersion(ref version) != 0)
-            return;
-
-        // Native Mica system backdrop is supported on Windows 11 22H2 (22621)+.
-        if (version.Major < 10 || (version.Major == 10 && version.Build < 22621))
-            return;
+        if (RtlGetVersion(ref version) != 0) return;
 
         try
         {
-            var dark = IsAppsUseDarkMode();
             var darkValue = dark ? 1 : 0;
-            _ = DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkMode,
-                ref darkValue, sizeof(int));
-            _ = DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkModeLegacy,
-                ref darkValue, sizeof(int));
+            if (version.Build >= 17763)
+            {
+                _ = DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkMode, ref darkValue, sizeof(int));
+                _ = DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkModeLegacy, ref darkValue, sizeof(int));
+            }
 
-            var corner = DwmWindowCornerRound;
-            _ = DwmSetWindowAttribute(hwnd, DwmwaWindowCornerPreference,
-                ref corner, sizeof(int));
+            if (version.Major == 10 && version.Build >= 22621 && !highContrast)
+            {
+                var corner = DwmWindowCornerRound;
+                _ = DwmSetWindowAttribute(hwnd, DwmwaWindowCornerPreference, ref corner, sizeof(int));
+                var backdrop = DwmSystemBackdropMainWindow;
+                var result = DwmSetWindowAttribute(hwnd, DwmwaSystemBackdropType, ref backdrop, sizeof(int));
+                if (result == 0)
+                {
+                    window.Background = Brushes.Transparent;
+                    return;
+                }
+            }
 
-            var backdrop = DwmSystemBackdropMainWindow;
-            _ = DwmSetWindowAttribute(hwnd, DwmwaSystemBackdropType,
-                ref backdrop, sizeof(int));
+            window.SetResourceReference(Window.BackgroundProperty, "PageBackgroundBrush");
         }
-        catch (DllNotFoundException) { }
-        catch (EntryPointNotFoundException) { }
-    }
-
-    private static bool IsAppsUseDarkMode()
-    {
-        try
+        catch (DllNotFoundException)
         {
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
-                @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
-            return Convert.ToInt32(key?.GetValue("AppsUseLightTheme", 1)) == 0;
+            window.SetResourceReference(Window.BackgroundProperty, "PageBackgroundBrush");
         }
-        catch { return false; }
+        catch (EntryPointNotFoundException)
+        {
+            window.SetResourceReference(Window.BackgroundProperty, "PageBackgroundBrush");
+        }
     }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -86,6 +84,5 @@ public static class WindowBackdrop
     private static extern int RtlGetVersion(ref OsVersionInfo version);
 
     [DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(
-        IntPtr hwnd, int attribute, ref int value, int valueSize);
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int valueSize);
 }

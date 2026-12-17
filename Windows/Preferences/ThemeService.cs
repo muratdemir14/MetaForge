@@ -11,7 +11,7 @@ public static class ThemeService
 
     public static void Apply(Window window, string mode, bool highContrast, bool largeText)
     {
-        var dark = mode == "dark" || (mode == "system" && IsSystemDark());
+        var dark = IsDarkMode(mode);
         var palette = highContrast
             ? new[] { Colors.Black, Colors.Black, Colors.White, Colors.White, Colors.Yellow, Colors.Yellow, Colors.Black, Colors.Black, Colors.Black, Colors.White, Colors.Black, Colors.Yellow, Colors.Black, Colors.Yellow }
             : dark
@@ -24,6 +24,8 @@ public static class ThemeService
 
         ScaleText(window, largeText ? 1.15 : 1.0);
     }
+
+    public static bool IsDarkMode(string mode) => mode == "dark" || (mode == "system" && IsSystemDark());
 
     private static bool IsSystemDark()
     {

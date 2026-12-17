@@ -28,8 +28,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        WindowBackdrop.Apply(this);
         _settings = AppSettings.Load();
+        WindowBackdrop.Apply(this, () => ThemeService.IsDarkMode(_settings.Theme), () => _settings.HighContrast);
         FilesList.ItemsSource = _files;
         StandardGrid.ItemsSource = _standard;
         CustomGrid.ItemsSource = _custom;
@@ -52,7 +52,8 @@ public partial class MainWindow : Window
         if (CustomGrid.Columns.Count >= 2) { CustomGrid.Columns[0].Header = L("grid.key"); CustomGrid.Columns[1].Header = L("grid.value"); }
         PageHeading.Text = L(MainTabs.SelectedIndex switch { 1 => "page.batch", 2 => "page.templates", 3 => "page.history", 4 => "page.analysis", 5 => "page.settings", _ => "page.editor" });
         ThemeService.Apply(this, _settings.Theme, _settings.HighContrast, _settings.LargeText);
-        if (BatchCountText is not null) BatchCountText.Text = string.Format(_settings.Language == "tr" ? "{0} dosya geçerli listede" : "{0} files in the current list", _files.Count);
+        WindowBackdrop.UpdateTheme(this, ThemeService.IsDarkMode(_settings.Theme), _settings.HighContrast);
+        UpdateBatchCount();
     }
 
     private void SavePreferences()
@@ -107,8 +108,8 @@ public partial class MainWindow : Window
             if (!_files.Any(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase)))
                 _files.Add(new FileEntry(path));
         if (FilesList.SelectedIndex < 0 && _files.Count > 0) FilesList.SelectedIndex = 0;
-        StatusText.Text = $"{_files.Count} file(s)";
-        BatchCountText.Text = _settings.Language == "tr" ? $"{_files.Count} dosya geçerli listede" : $"{_files.Count} files in the current list";
+        StatusText.Text = string.Format(L("files.loaded"), _files.Count);
+        UpdateBatchCount();
     }
 
     private void FilesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -434,9 +435,11 @@ public partial class MainWindow : Window
         if (FilesList.SelectedItem is not FileEntry selected) return;
         var index = FilesList.SelectedIndex; _files.Remove(selected);
         if (_files.Count == 0) ClearEditor(); else FilesList.SelectedIndex = Math.Min(index, _files.Count - 1);
-        BatchCountText.Text = $"{_files.Count} files";
+        UpdateBatchCount();
     }
-    private void Clear_Click(object sender, RoutedEventArgs e) { _files.Clear(); ClearEditor(); BatchCountText.Text = "0 files"; }
+    private void Clear_Click(object sender, RoutedEventArgs e) { _files.Clear(); ClearEditor(); UpdateBatchCount(); }
+    private void UpdateBatchCount() => BatchCountText.Text = string.Format(L("batch.count"), _files.Count);
+
     private void ClearEditor()
     {
         CurrentFile = null; _standard.Clear(); _custom.Clear();
