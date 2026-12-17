@@ -78,10 +78,12 @@ public static class MetadataHistoryService
         var sidecarTemp = sidecar + ".restore-" + Guid.NewGuid().ToString("N") + ".tmp";
         var hadOriginal = File.Exists(entry.OriginalPath);
         var hadSidecar = File.Exists(sidecar);
+        var sidecarCurrentCopy = hadSidecar ? sidecar + ".metaforge-restore-current-" + stamp : null;
 
         try
         {
             if (hadOriginal) File.Copy(entry.OriginalPath, currentCopy, false);
+            if (hadSidecar) File.Copy(sidecar, sidecarCurrentCopy!, false);
             File.Copy(entry.SnapshotPath, fileTemp, false);
 
             var hasSidecarSnapshot = entry.SidecarSnapshotPath is not null && File.Exists(entry.SidecarSnapshotPath);
@@ -101,7 +103,13 @@ public static class MetadataHistoryService
                 File.Copy(currentCopy, rollback, true);
                 File.Move(rollback, entry.OriginalPath, true);
             }
-            if (!hadSidecar && File.Exists(sidecar)) File.Delete(sidecar);
+            if (hadSidecar && sidecarCurrentCopy is not null && File.Exists(sidecarCurrentCopy))
+            {
+                var sidecarRollback = sidecar + ".rollback-" + Guid.NewGuid().ToString("N") + ".tmp";
+                File.Copy(sidecarCurrentCopy, sidecarRollback, true);
+                File.Move(sidecarRollback, sidecar, true);
+            }
+            else if (!hadSidecar && File.Exists(sidecar)) File.Delete(sidecar);
             throw;
         }
         finally
