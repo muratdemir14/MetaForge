@@ -7,7 +7,13 @@ namespace MetaForge.Windows.Preferences;
 
 public static class ThemeService
 {
-    private static readonly ConditionalWeakTable<FrameworkElement, double> BaseFontSizes = new();
+    private sealed class FontSizeHolder
+    {
+        public double Value { get; }
+        public FontSizeHolder(double value) => Value = value;
+    }
+
+    private static readonly ConditionalWeakTable<FrameworkElement, FontSizeHolder> BaseFontSizes = new();
 
     public static void Apply(Window window, string mode, bool highContrast, bool largeText)
     {
@@ -43,12 +49,12 @@ public static class ThemeService
         {
             if (element is Control control && control.FontSize > 0)
             {
-                var baseline = BaseFontSizes.GetValue(element, _ => control.FontSize);
+                var baseline = BaseFontSizes.GetValue(element, _ => new FontSizeHolder(control.FontSize)).Value;
                 control.FontSize = Math.Min(baseline * scale, 28);
             }
             else if (element is TextBlock text && text.FontSize > 0)
             {
-                var baseline = BaseFontSizes.GetValue(element, _ => text.FontSize);
+                var baseline = BaseFontSizes.GetValue(element, _ => new FontSizeHolder(text.FontSize)).Value;
                 text.FontSize = Math.Min(baseline * scale, 34);
             }
         }
