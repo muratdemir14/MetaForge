@@ -1,3 +1,4 @@
+using System.Windows.Controls;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
@@ -61,12 +62,12 @@ public static class ThemeService
 
         if (root is Panel panel)
             foreach (UIElement child in panel.Children) ScaleText(child, scale);
-        else if (root is ContentControl content && content.Content is DependencyObject child)
-            ScaleText(child, scale);
+        else if (root is ContentControl content && content.Content is DependencyObject contentChild)
+            ScaleText(contentChild, scale);
         else if (root is Decorator decorator && decorator.Child is not null)
             ScaleText(decorator.Child, scale);
         else if (root is ItemsControl items)
             foreach (var item in items.Items)
-                if (item is DependencyObject child) ScaleText(child, scale);
+                if (item is DependencyObject itemChild) ScaleText(itemChild, scale);
     }
 }

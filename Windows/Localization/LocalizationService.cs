@@ -90,12 +90,12 @@ public static class LocalizationService
         }
         if (root is Panel panel)
             foreach (UIElement child in panel.Children) Apply(child, language);
-        else if (root is ContentControl content && content.Content is DependencyObject child)
-            Apply(child, language);
+        else if (root is ContentControl content && content.Content is DependencyObject contentChild)
+            Apply(contentChild, language);
         else if (root is Decorator decorator && decorator.Child is not null)
             Apply(decorator.Child, language);
         else if (root is ItemsControl items)
             foreach (var item in items.Items)
-                if (item is DependencyObject child) Apply(child, language);
+                if (item is DependencyObject itemChild) Apply(itemChild, language);
     }
 }

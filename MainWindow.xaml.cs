@@ -260,7 +260,7 @@ public partial class MainWindow : Window
         if (_batchCancellation is not null) return;
         Dictionary<string, string> fields;
         try { fields = ParseBatchFields(); }
-        catch (Exception ex) { ShowError(L("batch.invalidline"), ex); return; }
+        catch (Exception ex) { ShowError(L("batch.title"), ex); return; }
         if (fields.Count == 0) { MessageBox.Show(L("batch.key")); return; }
 
         _batchCancellation = new CancellationTokenSource();

@@ -1,3 +1,9 @@
+using System.Threading.Tasks;
+using System.Threading;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using System;
 using System.Text;
 using System.Text.Json;
 using MetaForge.Windows.History;
