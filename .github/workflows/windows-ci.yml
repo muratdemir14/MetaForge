@@ -5,9 +5,12 @@ on:
     branches:
       - feature/metaforge-2.0.0
     paths:
-      - '**.cs'
-      - '**.xaml'
-      - '**.csproj'
+      - '*.cs'
+      - '**/*.cs'
+      - '*.xaml'
+      - '**/*.xaml'
+      - '*.csproj'
+      - '**/*.csproj'
       - 'Assets/**'
       - 'Setup/**'
       - 'Windows/**'
@@ -16,10 +19,15 @@ on:
     branches:
       - main
     paths:
-      - '**.cs'
-      - '**.xaml'
-      - '**.csproj'
+      - '*.cs'
+      - '**/*.cs'
+      - '*.xaml'
+      - '**/*.xaml'
+      - '*.csproj'
+      - '**/*.csproj'
       - 'Assets/**'
+      - 'Setup/**'
+      - 'Windows/**'
       - '.github/workflows/windows-ci.yml'
   workflow_dispatch:
 
