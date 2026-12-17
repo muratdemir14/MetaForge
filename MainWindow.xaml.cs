@@ -81,12 +81,7 @@ public partial class MainWindow : Window
         SavePreferences();
     }
 
-    private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (e.Source == MainTabs) UpdatePageHeading();
-    }
-
-    private void ShowEditor_Click(object sender, RoutedEventArgs e) => SelectTab(0);
+    private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)\n    {\n        if (e.Source == MainTabs) UpdatePageHeading();\n    }\n\n    private void ShowEditor_Click(object sender, RoutedEventArgs e) => SelectTab(0);
     private void ShowBatch_Click(object sender, RoutedEventArgs e) => SelectTab(1);
     private void ShowTemplates_Click(object sender, RoutedEventArgs e) => SelectTab(2);
     private void ShowHistory_Click(object sender, RoutedEventArgs e) => SelectTab(3);
