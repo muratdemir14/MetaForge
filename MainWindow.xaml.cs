@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using TagLib;
+using MetaForge.Windows.Native;
 
 namespace MetaForge;
 
@@ -20,6 +21,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        WindowBackdrop.Apply(this);
         FilesList.ItemsSource = _files;
         StandardGrid.ItemsSource = _standard;
         CustomGrid.ItemsSource = _custom;

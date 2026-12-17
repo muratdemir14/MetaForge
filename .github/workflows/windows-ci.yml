@@ -1,0 +1,78 @@
+name: MetaForge Windows CI
+
+on:
+  push:
+    branches:
+      - feature/metaforge-2.0.0
+    paths:
+      - '**.cs'
+      - '**.xaml'
+      - '**.csproj'
+      - 'Assets/**'
+      - '.github/workflows/windows-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.cs'
+      - '**.xaml'
+      - '**.csproj'
+      - 'Assets/**'
+      - '.github/workflows/windows-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metaforge-windows-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Windows app
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore application
+        run: dotnet restore MetaForge.csproj
+
+      - name: Build application
+        run: dotnet build MetaForge.csproj --configuration Release --no-restore
+
+      - name: Restore installer
+        run: dotnet restore Setup/MetaForgeSetup.csproj
+
+      - name: Build installer
+        run: dotnet build Setup/MetaForgeSetup.csproj --configuration Release --no-restore
+
+      - name: Publish Windows payload
+        run: dotnet publish MetaForge.csproj --configuration Release --runtime win-x64 --self-contained false --output artifacts/payload
+
+      - name: Publish standalone setup launcher
+        run: dotnet publish Setup/MetaForgeSetup.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output artifacts/setup
+
+      - name: Assemble installer package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts/package/payload | Out-Null
+          Copy-Item artifacts/payload/* artifacts/package/payload/ -Recurse -Force
+          Copy-Item artifacts/setup/* artifacts/package/ -Recurse -Force
+          Compress-Archive -Path artifacts/package/* -DestinationPath artifacts/MetaForge-Setup-win-x64.zip -Force
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetaForge-Windows-2.0.0
+          path: artifacts/MetaForge-Setup-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
