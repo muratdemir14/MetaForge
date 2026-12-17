@@ -48,6 +48,12 @@ public partial class MainWindow : Window
     private void ApplyPreferences()
     {
         LocalizationService.Apply(this, _settings.Language);
+        if (ThemeSelector.Items.Count >= 3)
+        {
+            ((ComboBoxItem)ThemeSelector.Items[0]).Content = L("settings.system");
+            ((ComboBoxItem)ThemeSelector.Items[1]).Content = L("settings.light");
+            ((ComboBoxItem)ThemeSelector.Items[2]).Content = L("settings.dark");
+        }
         if (StandardGrid.Columns.Count >= 2) { StandardGrid.Columns[0].Header = L("grid.field"); StandardGrid.Columns[1].Header = L("grid.value"); }
         if (CustomGrid.Columns.Count >= 2) { CustomGrid.Columns[0].Header = L("grid.key"); CustomGrid.Columns[1].Header = L("grid.value"); }
         PageHeading.Text = L(MainTabs.SelectedIndex switch { 1 => "page.batch", 2 => "page.templates", 3 => "page.history", 4 => "page.analysis", 5 => "page.settings", _ => "page.editor" });
@@ -134,12 +140,12 @@ public partial class MainWindow : Window
             if (EmbeddedMetadataService.IsImage(CurrentFile.Path))
             {
                 foreach (var pair in EmbeddedMetadataService.ReadImage(CurrentFile.Path)) _standard.Add(new(pair.Key, pair.Value));
-                StandardSupportText.Text = "Embedded EXIF / XMP";
+                StandardSupportText.Text = L("metadata.image");
             }
             else if (EmbeddedMetadataService.IsPdf(CurrentFile.Path))
             {
                 foreach (var pair in EmbeddedMetadataService.ReadPdf(CurrentFile.Path)) _standard.Add(new(pair.Key, pair.Value));
-                StandardSupportText.Text = "Embedded PDF Info / XMP";
+                StandardSupportText.Text = L("metadata.pdf");
             }
             else if (IsTagSupported(info.Extension))
             {
@@ -152,11 +158,11 @@ public partial class MainWindow : Window
                 _standard.Add(new("Year", tag.Year == 0 ? "" : tag.Year.ToString()));
                 _standard.Add(new("Genre", tag.FirstGenre ?? ""));
                 _standard.Add(new("Track", tag.Track == 0 ? "" : tag.Track.ToString()));
-                StandardSupportText.Text = "Editable audio tags";
+                StandardSupportText.Text = L("metadata.audio");
             }
             else
             {
-                StandardSupportText.Text = "Read-only: no standard tag writer";
+                StandardSupportText.Text = L("metadata.readonly");
                 foreach (var name in new[] { "Title", "Artist", "Album", "Comment", "Year", "Genre", "Track" }) _standard.Add(new(name, ""));
                 StandardGrid.IsReadOnly = true;
             }
@@ -168,7 +174,7 @@ public partial class MainWindow : Window
             }
             StatusText.Text = L("status.ready");
         }
-        catch (Exception ex) { ShowError("Could not load metadata", ex); }
+        catch (Exception ex) { ShowError(L("dialog.loadfail"), ex); }
         finally { _loading = false; }
     }
 
@@ -213,12 +219,12 @@ public partial class MainWindow : Window
                 }
                 tagFile.Save();
             }
-            else { MessageBox.Show("This format does not support embedded metadata editing."); return; }
-            StatusText.Text = "Saved";
+            else { MessageBox.Show(L("dialog.unsupported")); return; }
+            StatusText.Text = L("status.saved");
             LoadSelectedFile(); RefreshHistory(); RefreshAnalysis();
-            MessageBox.Show("Metadata saved. A recovery snapshot was created.", "MetaForge");
+            MessageBox.Show(L("dialog.saved"), L("dialog.abouttitle"));
         }
-        catch (Exception ex) { ShowError("Could not save embedded metadata", ex); }
+        catch (Exception ex) { ShowError(L("dialog.savefail"), ex); }
     }
 
     private static string[] SplitValues(string value) => string.IsNullOrWhiteSpace(value)
@@ -249,9 +255,9 @@ public partial class MainWindow : Window
             }
             MetadataHistoryService.CreateSnapshot(CurrentFile.Path);
             AtomicWrite(SidecarPath(CurrentFile.Path), JsonSerializer.Serialize(dict, new JsonSerializerOptions { WriteIndented = true }));
-            StatusText.Text = "Custom fields saved"; RefreshHistory(); RefreshAnalysis();
+            StatusText.Text = L("status.customsaved"); RefreshHistory(); RefreshAnalysis();
         }
-        catch (Exception ex) { ShowError("Could not save custom fields", ex); }
+        catch (Exception ex) { ShowError(L("dialog.customsavefail"), ex); }
     }
 
     private async void BatchApply_Click(object sender, RoutedEventArgs e)
@@ -331,7 +337,7 @@ public partial class MainWindow : Window
             MetadataTemplateService.Save(new MetadataTemplate { Name = name, Fields = fields });
             RefreshTemplates();
         }
-        catch (Exception ex) { ShowError("Template could not be saved", ex); }
+        catch (Exception ex) { ShowError(L("dialog.templatesavefail"), ex); }
     }
     private MetadataTemplate? SelectedTemplate() => TemplatesList.SelectedItem as MetadataTemplate;
     private void ApplyTemplate_Click(object sender, RoutedEventArgs e)
@@ -345,7 +351,7 @@ public partial class MainWindow : Window
             AtomicWrite(SidecarPath(CurrentFile.Path), JsonSerializer.Serialize(dict, new JsonSerializerOptions { WriteIndented = true }));
             LoadSelectedFile(); RefreshHistory(); RefreshAnalysis();
         }
-        catch (Exception ex) { ShowError("Template could not be applied", ex); }
+        catch (Exception ex) { ShowError(L("dialog.templateapplyfail"), ex); }
     }
     private async void ApplyTemplateBatch_Click(object sender, RoutedEventArgs e)
     {
@@ -381,15 +387,15 @@ public partial class MainWindow : Window
     private void RestoreHistory_Click(object sender, RoutedEventArgs e)
     {
         if (HistoryList.SelectedItem is not HistoryEntry entry) return;
-        if (MessageBox.Show("Restore this snapshot? The current version will be preserved as a separate recovery copy.", "MetaForge", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(L("dialog.restoreconfirm"), L("dialog.abouttitle"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
         try
         {
             MetadataHistoryService.CreateSnapshot(entry.OriginalPath);
             MetadataHistoryService.Restore(entry);
             LoadSelectedFile(); RefreshHistory(); RefreshAnalysis();
-            MessageBox.Show("The selected snapshot was restored.", "MetaForge");
+            MessageBox.Show(L("dialog.restored"), L("dialog.abouttitle"));
         }
-        catch (Exception ex) { ShowError("Could not restore snapshot", ex); }
+        catch (Exception ex) { ShowError(L("dialog.restorefail"), ex); }
     }
 
     private void RefreshAnalysis_Click(object sender, RoutedEventArgs e) => RefreshAnalysis();
@@ -402,14 +408,14 @@ public partial class MainWindow : Window
             AnalysisName.Text = Path.GetFileName(item.Path); AnalysisPath.Text = item.Path; AnalysisType.Text = item.Type;
             AnalysisSize.Text = FormatSize(item.Size); AnalysisCreated.Text = item.Created.ToString("g"); AnalysisModified.Text = item.Modified.ToString("g");
             AnalysisMetadata.Text = $"{_standard.Count + item.CustomFieldCount} ({_standard.Count} embedded / {item.CustomFieldCount} custom); {item.BackupCount} recovery copies";
-            AnalysisHash.Text = "Not calculated";
+            AnalysisHash.Text = L("analysis.hashnone");
         }
-        catch (Exception ex) { ShowError("Could not analyze file", ex); }
+        catch (Exception ex) { ShowError(L("dialog.analysisfail"), ex); }
     }
     private async void CalculateHash_Click(object sender, RoutedEventArgs e)
     {
         if (CurrentFile is null) { MessageBox.Show(L("files.select")); return; }
-        HashButton.IsEnabled = false; AnalysisHash.Text = "Calculating…";
+        HashButton.IsEnabled = false; AnalysisHash.Text = L("analysis.hashpending");
         try { AnalysisHash.Text = await FileAnalysisService.CalculateSha256Async(CurrentFile.Path); }
         catch (Exception ex) { AnalysisHash.Text = ex.Message; }
         finally { HashButton.IsEnabled = true; }
@@ -425,9 +431,9 @@ public partial class MainWindow : Window
             var lines = new List<string> { "MetaForge metadata report", $"File: {CurrentFile.Path}", $"Generated: {DateTimeOffset.Now:O}", "", "Standard metadata:" };
             lines.AddRange(_standard.Select(x => $"{x.Name}: {x.Value}")); lines.Add(""); lines.Add("Custom metadata:");
             lines.AddRange(_custom.Select(x => $"{x.Name}: {x.Value}"));
-            File.WriteAllLines(dialog.FileName, lines, new UTF8Encoding(true)); StatusText.Text = "Report exported";
+            File.WriteAllLines(dialog.FileName, lines, new UTF8Encoding(true)); StatusText.Text = L("status.exported");
         }
-        catch (Exception ex) { ShowError("Could not export report", ex); }
+        catch (Exception ex) { ShowError(L("dialog.exportfail"), ex); }
     }
 
     private void Remove_Click(object sender, RoutedEventArgs e)
@@ -453,7 +459,7 @@ public partial class MainWindow : Window
         if (e.Data.GetData(DataFormats.FileDrop) is string[] paths) AddFiles(paths);
     }
     private void About_Click(object sender, RoutedEventArgs e) =>
-        MessageBox.Show("MetaForge 2.0.0\nA local-first Windows metadata workspace.\n\nYour files are processed locally. Recovery snapshots and templates are stored in your user profile.", "About MetaForge");
+        MessageBox.Show(L("dialog.aboutbody"), L("dialog.abouttitle"));
 
     private static Dictionary<string, string> ReadSidecar(string file)
     {
