@@ -2,7 +2,6 @@ using System;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Media;
 
 namespace MetaForge.Windows.Native;
 
@@ -23,10 +22,10 @@ public static class WindowBackdrop
     public static void Apply(Window window)
     {
         ArgumentNullException.ThrowIfNull(window);
-        window.SourceInitialized += (_, _) => ApplyToHandle(new WindowInteropHelper(window).Handle, window);
+        window.SourceInitialized += (_, _) => ApplyToHandle(new WindowInteropHelper(window).Handle);
     }
 
-    private static void ApplyToHandle(IntPtr hwnd, Window window)
+    private static void ApplyToHandle(IntPtr hwnd)
     {
         if (hwnd == IntPtr.Zero || !OperatingSystem.IsWindows())
             return;
@@ -53,10 +52,8 @@ public static class WindowBackdrop
                 ref corner, sizeof(int));
 
             var backdrop = DwmSystemBackdropMainWindow;
-            var result = DwmSetWindowAttribute(hwnd, DwmwaSystemBackdropType,
+            _ = DwmSetWindowAttribute(hwnd, DwmwaSystemBackdropType,
                 ref backdrop, sizeof(int));
-            if (result == 0)
-                window.Background = Brushes.Transparent;
         }
         catch (DllNotFoundException) { }
         catch (EntryPointNotFoundException) { }

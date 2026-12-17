@@ -20,8 +20,6 @@ on:
       - '**.xaml'
       - '**.csproj'
       - 'Assets/**'
-      - 'Setup/**'
-      - 'Windows/**'
       - '.github/workflows/windows-ci.yml'
   workflow_dispatch:
 
