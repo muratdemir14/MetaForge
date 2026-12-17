@@ -59,7 +59,7 @@ internal static class UninstallService
     private static void ScheduleInstallFolderRemoval(string installPath)
     {
         var script = Path.Combine(Path.GetTempPath(), "metaforge-uninstall-" + Guid.NewGuid().ToString("N") + ".cmd");
-        var escaped = installPath.Replace("%", "%%").Replace(""", """");
+        var escaped = installPath.Replace("%", "%%").Replace("\"", "\"\"");
         File.WriteAllText(script,
             "@echo off\r\n" +
             "for /l %%i in (1,1,25) do (\r\n" +

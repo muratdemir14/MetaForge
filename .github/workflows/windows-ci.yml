@@ -9,6 +9,8 @@ on:
       - '**.xaml'
       - '**.csproj'
       - 'Assets/**'
+      - 'Setup/**'
+      - 'Windows/**'
       - '.github/workflows/windows-ci.yml'
   pull_request:
     branches:
