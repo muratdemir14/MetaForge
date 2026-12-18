@@ -50,7 +50,7 @@ public partial class MainWindow : Window
 
     private string T(int i) => Localization.Get(_settings.Language,i);
     private static TextBlock Label(string text,double size=14) => new(){Text=text,FontSize=size,FontWeight=FontWeight.SemiBold,TextWrapping=TextWrapping.Wrap};
-    private static Button Btn(string text,RoutedEventHandler action) { var b=new Button{Content=text,Padding=new Thickness(14,8),MinHeight=36}; b.Click+=action; return b; }
+    private static Button Btn(string text,EventHandler<RoutedEventArgs> action) { var b=new Button{Content=text,Padding=new Thickness(14,8),MinHeight=36}; b.Click+=action; return b; }
     private static StackPanel Panel(double spacing=10) => new(){Spacing=spacing};
     private static Border Card(Control child) => new(){Child=child,Padding=new Thickness(18),CornerRadius=new CornerRadius(12),BorderThickness=new Thickness(1),BorderBrush=Brushes.Gray,Margin=new Thickness(0,0,0,12)};
     private void BuildInterface()
