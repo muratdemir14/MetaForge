@@ -12,9 +12,5 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../EmbeddedMetadataService.cs" Link="Services/EmbeddedMetadataService.cs" />
-    <Compile Include="../Windows/Analysis/FileAnalysisService.cs" Link="Services/FileAnalysisService.cs" />
-    <Compile Include="../Windows/History/MetadataHistoryService.cs" Link="Services/MetadataHistoryService.cs" />
-    <Compile Include="../Windows/Templates/MetadataTemplateService.cs" Link="Services/MetadataTemplateService.cs" />
-    <Compile Include="../Windows/Batch/BatchOperationService.cs" Link="Services/BatchOperationService.cs" />
   </ItemGroup>
 </Project>
