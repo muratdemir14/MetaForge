@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -106,7 +107,7 @@ public partial class MainWindow : Window
         var p=Panel(12);p.Margin=new Thickness(0,18);
         p.Children.Add(Label("Batch metadata studio",22));
         p.Children.Add(new TextBlock{Text="Enter custom metadata fields, one per line, using key=value. Existing fields are preserved.",TextWrapping=TextWrapping.Wrap});
-        _batchFields=new TextBox{AcceptsReturn=true,MinHeight=170,Watermark="Author=Murat\nProject=MetaForge",TextWrapping=TextWrapping.Wrap};
+        _batchFields=new TextBox{AcceptsReturn=true,MinHeight=170,PlaceholderText="Author=Murat\nProject=MetaForge",TextWrapping=TextWrapping.Wrap};
         p.Children.Add(_batchFields);
         _progress=new ProgressBar{Minimum=0,Maximum=100,Height=8};
         p.Children.Add(_progress);
@@ -119,7 +120,7 @@ public partial class MainWindow : Window
     private Control BuildTemplates()
     {
         var p=Panel(12);p.Margin=new Thickness(0,18);p.Children.Add(Label("Metadata templates",22));
-        var name=new TextBox{Watermark=T(27)};p.Children.Add(name);
+        var name=new TextBox{PlaceholderText=T(27)};p.Children.Add(name);
         var list=new ListBox{MinHeight=220};p.Children.Add(list);
         var row=new WrapPanel();
         row.Children.Add(Btn(T(28),(_,_)=>{try{MetadataTemplateService.Save(new MetadataTemplate{Name=name.Text?.Trim()??"",Fields=CurrentCustomValues()});Refresh();}catch(Exception ex){SetStatus(ex.Message,true);}}));
@@ -190,7 +191,7 @@ public partial class MainWindow : Window
         }catch(Exception ex){SetStatus(ex.Message,true);}
     }
     private void AddStandard(string key,string value){var p=Panel(3);p.Children.Add(Label(key));var box=new TextBox{Text=value,AcceptsReturn=key.Contains("XMP",StringComparison.OrdinalIgnoreCase),MinHeight=36,IsReadOnly=!_editable};p.Children.Add(box);_standard[key]=box;_standardPanel.Children.Add(p);}
-    private void AddCustom(string key,string value){var row=new Grid{ColumnDefinitions=new ColumnDefinitions("2*,3*,Auto"),ColumnSpacing=8};var k=new TextBox{Text=key,Watermark=T(26)};var v=new TextBox{Text=value,Watermark=T(27)};var remove=Btn("×",(_,_)=>{_customPanel.Children.Remove(row);_custom.Remove((k,v));});Grid.SetColumn(v,1);Grid.SetColumn(remove,2);row.Children.Add(k);row.Children.Add(v);row.Children.Add(remove);_customPanel.Children.Add(row);_custom.Add((k,v));}
+    private void AddCustom(string key,string value){var row=new Grid{ColumnDefinitions=new ColumnDefinitions("2*,3*,Auto"),ColumnSpacing=8};var k=new TextBox{Text=key,PlaceholderText=T(26)};var v=new TextBox{Text=value,PlaceholderText=T(27)};var remove=Btn("×",(_,_)=>{_customPanel.Children.Remove(row);_custom.Remove((k,v));});Grid.SetColumn(v,1);Grid.SetColumn(remove,2);row.Children.Add(k);row.Children.Add(v);row.Children.Add(remove);_customPanel.Children.Add(row);_custom.Add((k,v));}
     private Dictionary<string,string> CurrentCustomValues(){var d=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);foreach(var x in _custom){var k=x.Key.Text?.Trim()??"";if(k.Length>0)d[k]=x.Value.Text??"";}return d;}
     private void SaveCustom(object? sender,RoutedEventArgs e){if(_currentPath is null){SetStatus(T(42),true);return;}try{var values=CurrentCustomValues();if(values.Count!=_custom.Count)throw new InvalidOperationException("Field names cannot be empty.");MetadataHistoryService.CreateSnapshot(_currentPath);var tmp=_currentPath+".metaforge.json.tmp";File.WriteAllText(tmp,JsonSerializer.Serialize(values,new JsonSerializerOptions{WriteIndented=true}),new UTF8Encoding(false));File.Move(tmp,_currentPath+".metaforge.json",true);SetStatus("Custom metadata saved.",false);}catch(Exception ex){SetStatus(ex.Message,true);}}
     private void SaveStandard(object? sender,RoutedEventArgs e){if(_currentPath is null||!_editable)return;try{MetadataHistoryService.CreateSnapshot(_currentPath);var values=_standard.ToDictionary(x=>x.Key,x=>x.Value.Text??"",StringComparer.OrdinalIgnoreCase);if(EmbeddedMetadataService.IsImage(_currentPath))EmbeddedMetadataService.WriteImage(_currentPath,values);else if(EmbeddedMetadataService.IsPdf(_currentPath))EmbeddedMetadataService.WritePdf(_currentPath,values);else if(IsTagSupported(Path.GetExtension(_currentPath))){using var f=TagLib.File.Create(_currentPath);foreach(var pair in values)switch(pair.Key){case "Title":f.Tag.Title=pair.Value;break;case "Artist":f.Tag.Performers=Split(pair.Value);break;case "Album":f.Tag.Album=pair.Value;break;case "Comment":f.Tag.Comment=pair.Value;break;case "Year":f.Tag.Year=uint.TryParse(pair.Value,out var y)?y:0;break;case "Genre":f.Tag.Genres=Split(pair.Value);break;case "Track":f.Tag.Track=uint.TryParse(pair.Value,out var n)?n:0;break;}f.Save();}SetStatus(T(44),false);}catch(Exception ex){SetStatus(ex.Message,true);}}
