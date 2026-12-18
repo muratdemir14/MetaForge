@@ -3,7 +3,7 @@ set -euo pipefail
 
 RID="${1:?Usage: package-linux.sh <linux-x64|linux-arm64> <publish-directory> [version]}"
 PUBLISH_DIR="${2:?Missing publish directory}"
-VERSION="${3:-1.0.0}"
+VERSION="${3:-2.0.0}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STAGE="$ROOT_DIR/package-stage"
 RPM_STAGE="$ROOT_DIR/rpm-package-stage"
@@ -43,7 +43,7 @@ Priority: optional
 Architecture: $ARCH
 Maintainer: MetaForge Project
 Description: MetaForge metadata editor
- View and edit embedded metadata in images and PDF files, and audio tags.
+ Edit file metadata with templates, batch tools, history and recovery, and file analysis.
 Depends: libc6, libgcc-s1, libstdc++6, libfontconfig1, libfreetype6, libx11-6, libice6, libsm6, libxrender1, libxcursor1, libxrandr2, libxi6, libxinerama1, libxkbcommon0, libgl1
 CONTROL
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT/MetaForge-$VERSION-$RID.deb"

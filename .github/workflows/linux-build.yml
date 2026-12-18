@@ -68,7 +68,7 @@ jobs:
           MetaForge.Linux/packaging/package-linux.sh \
             ${{ matrix.rid }} \
             "$PWD/publish/${{ matrix.rid }}" \
-            "1.0.0"
+            "2.0.0"
 
       - name: Upload Linux installers
         uses: actions/upload-artifact@v4
