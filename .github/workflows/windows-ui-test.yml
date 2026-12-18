@@ -1,0 +1,122 @@
+
+name: MetaForge Windows UI Screenshot Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/metaforge-2.0.0
+    paths:
+      - 'Windows/**'
+      - 'MetaForge.csproj'
+      - '.github/workflows/windows-ui-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-ui-test:
+    name: Windows UI - Read Only
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build MetaForge
+        shell: pwsh
+        run: |
+          dotnet publish MetaForge.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -o "${{ runner.temp }}/MetaForge"
+
+      - name: Launch application and capture screenshots
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+
+          $app = Get-ChildItem `
+            "${{ runner.temp }}/MetaForge" `
+            -Filter "*.exe" |
+            Where-Object { $_.Name -notmatch "setup|installer" } |
+            Select-Object -First 1
+
+          if (-not $app) {
+            throw "MetaForge executable not found."
+          }
+
+          $output = "${{ runner.temp }}/screenshots"
+          New-Item -ItemType Directory -Force -Path $output | Out-Null
+
+          $process = Start-Process `
+            -FilePath $app.FullName `
+            -PassThru
+
+          try {
+            Start-Sleep -Seconds 12
+            $process.Refresh()
+
+            if ($process.HasExited) {
+              throw "MetaForge exited unexpectedly. Exit code: $($process.ExitCode)"
+            }
+
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bitmap = New-Object System.Drawing.Bitmap(
+              $bounds.Width,
+              $bounds.Height
+            )
+
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+
+            try {
+              $graphics.CopyFromScreen(
+                $bounds.Location,
+                [System.Drawing.Point]::Empty,
+                $bounds.Size
+              )
+
+              $bitmap.Save(
+                "$output/MetaForge-Windows-Desktop.png",
+                [System.Drawing.Imaging.ImageFormat]::Png
+              )
+            }
+            finally {
+              $graphics.Dispose()
+              $bitmap.Dispose()
+            }
+
+            @{
+              Application = $app.Name
+              ProcessId = $process.Id
+              Screenshot = "MetaForge-Windows-Desktop.png"
+              OS = [System.Environment]::OSVersion.VersionString
+              CapturedAt = (Get-Date).ToString("o")
+            } | ConvertTo-Json |
+              Set-Content "$output/test-report.json"
+
+          }
+          finally {
+            if (-not $process.HasExited) {
+              Stop-Process -Id $process.Id -Force
+            }
+          }
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetaForge-Windows-UI-Screenshots
+          path: ${{ runner.temp }}/screenshots/
+          if-no-files-found: warn
+          retention-days: 14
