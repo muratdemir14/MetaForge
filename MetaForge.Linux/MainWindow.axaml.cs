@@ -201,6 +201,14 @@ public partial class MainWindow : Window
     private async void ApplyTemplate(MetadataTemplate t,string[] paths){if(paths.Length==0){SetStatus(T(42),true);return;}try{_batchCts=new();_cancelBatch.IsEnabled=true;var progress=new Progress<BatchProgress>(x=>_progress.Value=x.Total==0?0:100.0*x.Completed/x.Total);var r=await BatchOperationService.ApplyTemplateAsync(paths,t,progress,_batchCts.Token);SetStatus($"Completed: {r.Completed}; failed: {r.Failed}",r.Failed>0);}catch(OperationCanceledException){SetStatus("Cancelled.",false);}catch(Exception ex){SetStatus(ex.Message,true);}finally{_batchCts?.Dispose();_batchCts=null;_cancelBatch.IsEnabled=false;}}
     private void SaveSettings(){_settings.Save();ApplyPreferences();}
     private void ApplyPreferences(){if(Application.Current is not null){Application.Current.RequestedThemeVariant=_settings.Theme switch{"light"=>ThemeVariant.Light,"dark"=>ThemeVariant.Dark,_=>ThemeVariant.Default};}FontSize=_settings.LargeText?15:13;if(_settings.HighContrast){Background=Brushes.Black;Foreground=Brushes.White;}else{Background=null;Foreground=null;}}
-    private void SetStatus(string message,bool error){_status.Text=message;_status.Foreground=error?Brushes.IndianRed:(_settings.HighContrast?Brushes.White:Brushes.Gray);}
+    private void SetStatus(string message, bool error)
+    {
+        _status.Text = message;
+        _status.Foreground = new SolidColorBrush(
+            Color.Parse(error
+                ? "#FF9A9A"
+                : (_settings.HighContrast ? "#FFFFFF" : "#9AA8C2")));
+        Console.WriteLine($"APP_STATUS {(error ? "ERROR" : "INFO")}: {message}");
+    }
     private void ClearEditor(){_standard.Clear();_standardPanel.Children.Clear();_custom.Clear();_customPanel.Children.Clear();_saveStandard.IsEnabled=false;_fileInfo.Text=T(47);}
 }
